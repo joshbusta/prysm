@@ -2,7 +2,7 @@
 
 Largest JPEG/PNG variants from Squarespace CDN (`format=2500w`, `Accept: image/jpeg`). Chrome skipped: header elephants logo, 18th-fundraiser flyer on every page, `PRYSM_MOCKUP_*` page banners, and the Unsplash stock on `/rice`.
 
-Home extras were not re-downloaded: `hero.png`, `hero_2.png`, `hero_3.png`, `film-poster.jpg`, and `logo-elephants.png` already cover the live home set.
+Home extras were not re-downloaded: `hero.png`, `hero_2.png`, `hero_3.png` and `film-poster.jpg` already cover the live home set.
 
 | Filename | Source page | Original remote URL | Suggested alt |
 | --- | --- | --- | --- |

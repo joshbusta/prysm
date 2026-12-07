@@ -14,6 +14,14 @@ High-fidelity proposal package. Start at [proposal.html](../proposal.html). This
 
 State flags: `?state=error` · `?state=success` · `?state=offline` · `?auth=out`
 
+## Brand
+
+Build to PrYSM Brand Kit v3.0. PrYSM holds the kit; ask them for the fonts, logo files and tokens rather than copying them from this prototype. [brand-physics.md](brand-physics.md) explains how the prototype applies it, and [brand.html](../brand.html) shows the colors and components in use.
+
+- Self-host Averia Serif Libre (headings) and DM Sans (text). No Google Fonts.
+- Use the supplied logo artwork. Never set "PrYSM" in a font as a logo.
+- The mesh, glass and one-color-per-page look is this proposal's own design layer. It goes beyond the brand kit but uses only the brand palette.
+
 ## Auth (must-have)
 
 - Real backend. Not Squarespace members.
@@ -64,11 +72,12 @@ Mutual aid and public RSVP are collected on [Contact](../contact.html) and gated
 
 ## Accessibility
 
-- Focus rings already exist on public chrome; keep 3px cobalt (white on dark hero/CTA).
+- Target WCAG 2.2 AA. Keep the brand focus ring on every link, button and field: 3px yellow outline with a purple inner ring, the same on light and dark surfaces.
 - Shift Glass: **RSVP / Role buttons are the only path**. Confirm dialog is keyboard-operable (Escape, Cancel, Confirm).
-- Shift capacity: light density **and** the words Open / Filling / Full. Never color only.
-- Tap targets ≥ 48px (`--thumb: 3rem`) on portal tools.
-- Bilingual Khmer / Lao / English is **later**, not this bid.
+- Shift capacity: fill **and** the seat count in words ("6 open", "Full"). Full shifts are dashed and can't be selected. Never color only.
+- Tap targets ≥ 44px everywhere (brand house target); portal tools are 48px (`--thumb: 3rem`).
+- Form errors: mark empty required fields with `aria-invalid` and announce the status message (`role="alert"`), as the prototype does.
+- Bilingual Khmer / Lao / English is **later**, not this bid. When it comes, those scripts need companion fonts; the brand fonts don't cover them.
 - KYR pages: high contrast, no motion spectacle.
 
 ## Safety

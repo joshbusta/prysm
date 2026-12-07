@@ -1,37 +1,137 @@
-/* PrYSM ethereal editorial (mesh gradient + grain) */
+/* PrYSM site styles. Brand tokens: PrYSM Brand Kit v3.0 (web/prysm-tokens.css). */
 
 /* -------------------------------------------------------------------------- */
-/* Tokens                                                                     */
+/* Fonts (self-hosted, SIL OFL: see fonts/*-OFL.txt)                          */
+/* -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Averia Serif Libre";
+  src: url("../fonts/Averia.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans.woff") format("woff");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Brand tokens (source of truth, copied from the v3.0 handoff)               */
 /* -------------------------------------------------------------------------- */
 
 :root {
-  --cobalt: #0d6efd;
-  --cobalt-deep: #1e60ff;
-  --cobalt-ink: #163a9a;
-  --coral: #ff5e4d;
-  --tangerine: #ff7a59;
-  --mist: #f5f6fa;
-  --ink: #2c2f4a;
-  --ink-soft: rgba(44, 47, 74, 0.78);
-  --ink-faint: rgba(44, 47, 74, 0.55);
+  --prysm-purple-50: #F3EEF8;
+  --prysm-purple-100: #DCCEF0;
+  --prysm-purple-500: #6C489A;
+  --prysm-purple-700: #48246B;
+  --prysm-purple-900: #281247;
+  --prysm-purple-950: #190B2E;
+  --prysm-yellow-100: #FFF2AF;
+  --prysm-yellow-500: #FFD600;
+  --prysm-yellow-600: #E6BF00;
+  --prysm-yellow-700: #8A6900;
+  --prysm-magenta-50: #FCEAF4;
+  --prysm-magenta-500: #C4147D;
+  --prysm-magenta-600: #A51068;
+  --prysm-magenta-700: #850C54;
+  --prysm-cream: #FFF8E8;
+  --prysm-white: #FFFFFF;
+  --prysm-text-muted: #64556F;
+  --prysm-border-strong: #8C7D99;
+  --prysm-success: #166349;
+  --prysm-success-bg: #EAF5EF;
+  --prysm-warning: #755000;
+  --prysm-warning-bg: #FFF2AF;
+  --prysm-error: #A32237;
+  --prysm-error-bg: #FCECEF;
+
+  /* RGB triplets for translucent atmosphere: rgba(var(--prysm-rgb-*), alpha). */
+  --prysm-rgb-purple-50: 243, 238, 248;
+  --prysm-rgb-purple-100: 220, 206, 240;
+  --prysm-rgb-purple-500: 108, 72, 154;
+  --prysm-rgb-purple-700: 72, 36, 107;
+  --prysm-rgb-purple-900: 40, 18, 71;
+  --prysm-rgb-purple-950: 25, 11, 46;
+  --prysm-rgb-magenta-500: 196, 20, 125;
+  --prysm-rgb-magenta-600: 165, 16, 104;
+  --prysm-rgb-yellow-500: 255, 214, 0;
+  --prysm-rgb-yellow-600: 230, 191, 0;
+  --prysm-rgb-yellow-100: 255, 242, 175;
+  --prysm-rgb-cream: 255, 248, 232;
+
+  /* Roles */
+  --prysm-canvas: var(--prysm-cream);
+  --prysm-surface: var(--prysm-white);
+  --prysm-surface-soft: var(--prysm-purple-50);
+  --prysm-surface-strong: var(--prysm-purple-900);
+  --prysm-text: var(--prysm-purple-900);
+  --prysm-text-secondary: var(--prysm-text-muted);
+  --prysm-text-inverse: var(--prysm-cream);
+  --prysm-border: var(--prysm-border-strong);
+  --prysm-link: var(--prysm-magenta-500);
+  --prysm-link-hover: var(--prysm-magenta-700);
+  --prysm-link-visited: var(--prysm-purple-700);
+  --prysm-primary-bg: var(--prysm-purple-900);
+  --prysm-primary-hover: var(--prysm-purple-700);
+  --prysm-primary-active: var(--prysm-purple-950);
+  --prysm-primary-text: var(--prysm-cream);
+  --prysm-secondary-bg: var(--prysm-magenta-500);
+  --prysm-secondary-hover: var(--prysm-magenta-600);
+  --prysm-secondary-active: var(--prysm-magenta-700);
+  --prysm-secondary-text: var(--prysm-cream);
+  --prysm-on-dark-action: var(--prysm-yellow-500);
+  --prysm-on-dark-action-hover: var(--prysm-yellow-600);
+  --prysm-on-dark-action-active: var(--prysm-yellow-100);
+  --prysm-on-dark-action-text: var(--prysm-purple-900);
+  --prysm-disabled-bg: var(--prysm-purple-100);
+  --prysm-disabled-text: var(--prysm-text-muted);
+  --prysm-font-heading: "Averia Serif Libre", Georgia, serif;
+  --prysm-font-body: "DM Sans", Arial, sans-serif;
+  --prysm-radius: 4px;
+  --prysm-content-max: 75rem;
+  --prysm-reading-max: 65ch;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Legacy tokens: re-pointed at brand roles. Names kept so existing selectors */
+/* pick up the brand; retire them as components are reworked (Phase 2-3).     */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Spectrum, re-cast in brand colors: cool purple, warm magenta, yellow light. */
+  --cobalt: var(--prysm-purple-500);
+  --coral: var(--prysm-magenta-500);
+  --tangerine: var(--prysm-yellow-500);
+  /* Role-bearing legacy names → brand roles. */
+  --cobalt-deep: var(--prysm-link-hover);
+  --cobalt-ink: var(--prysm-link);
+  --mist: var(--prysm-canvas);
+  --ink: var(--prysm-text);
+  --ink-soft: var(--prysm-text-secondary);
+  --ink-faint: var(--prysm-text-secondary);
   --white: #ffffff;
-  --glass: rgba(245, 246, 250, 0.55);
-  --glass-strong: rgba(245, 246, 250, 0.82);
+  --glass: rgba(var(--prysm-rgb-cream), 0.55);
+  --glass-strong: rgba(var(--prysm-rgb-cream), 0.82);
   --glass-border: rgba(255, 255, 255, 0.4);
-  --glass-ambient: rgba(245, 246, 250, 0.42);
+  --glass-ambient: rgba(var(--prysm-rgb-cream), 0.42);
   --glass-interactive: rgba(255, 255, 255, 0.62);
-  --glass-secure: rgba(18, 22, 42, 0.78);
-  --secure-field: #12162a;
-  --secure-ink: #e8ecf6;
-  --caustic: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 12px 36px rgba(30, 96, 255, 0.22), 0 0 28px rgba(255, 94, 77, 0.18);
+  --glass-secure: rgba(var(--prysm-rgb-purple-950), 0.78);
+  --secure-field: var(--prysm-purple-950);
+  --secure-ink: var(--prysm-cream);
   --glow-white: rgba(255, 255, 255, 0.8);
-  --shadow: 0 28px 80px rgba(30, 48, 120, 0.22);
-  --radius-canvas: 2.6rem;
-  --radius-card: 1.35rem;
+  --shadow: 0 28px 80px rgba(var(--prysm-rgb-purple-900), 0.22);
+  --radius-canvas: var(--prysm-radius);
+  --radius-card: var(--prysm-radius);
   --thumb: 3rem;
-  --font-heading: "Syne", sans-serif;
-  --font-display: "Playfair Display", "Iowan Old Style", Palatino, Georgia, serif;
-  --font-body: Inter, "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--prysm-font-heading);
+  /* Brand allows two families: the old Playfair "voice" role now uses the heading face. */
+  --font-display: var(--prysm-font-heading);
+  --font-body: var(--prysm-font-body);
   --ease: ease-in-out;
   --ease-refract: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -57,21 +157,54 @@ video {
 /* Atmosphere: mesh + grain                                                   */
 /* -------------------------------------------------------------------------- */
 
+/* Page hue: every page leads with ONE primary color from the palette.
+   The mesh, washes, glows and hero all derive from these four values.
+   Assign a page by adding its body class to a hue set below. */
+
 body {
+  /* Purple is the default (home, story, campaigns, announcements, KYR, Lao,
+     and any page without a page class). */
+  --page-hue: var(--prysm-rgb-purple-500);
+  --page-hue-deep: var(--prysm-rgb-purple-700);
+  --page-tint-a: var(--prysm-purple-100);
+  --page-tint-b: var(--prysm-purple-50);
+}
+
+body:is(.page-community, .page-rice, .page-ice) {
+  --page-hue: var(--prysm-rgb-magenta-500);
+  --page-hue-deep: var(--prysm-rgb-magenta-600);
+  --page-tint-a: var(--prysm-magenta-50);
+  --page-tint-b: var(--prysm-magenta-50);
+}
+
+body:is(.page-networks, .page-oc, .page-pass) {
+  --page-hue: var(--prysm-rgb-yellow-500);
+  --page-hue-deep: var(--prysm-rgb-yellow-600);
+  --page-tint-a: var(--prysm-yellow-100);
+  --page-tint-b: var(--prysm-cream);
+}
+
+body {
+  /* Derived on body so each page's hue set flows through. */
+  --wash-1: var(--page-hue);
+  --wash-2: var(--page-hue-deep);
+  --wash-3: var(--page-hue);
+  --caustic: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 12px 36px rgba(var(--page-hue), 0.24), 0 0 28px rgba(var(--page-hue-deep), 0.16);
+
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: var(--ink);
-  background-color: #e8ecf6;
+  background-color: var(--page-tint-b);
   background-image:
-    radial-gradient(ellipse 58% 72% at 18% 22%, rgba(13, 110, 253, 0.95) 0%, rgba(30, 96, 255, 0.42) 36%, transparent 70%),
-    radial-gradient(ellipse 62% 78% at 92% 18%, rgba(255, 94, 77, 0.95) 0%, rgba(255, 122, 89, 0.48) 40%, transparent 72%),
-    radial-gradient(ellipse 48% 52% at 78% 86%, rgba(255, 94, 77, 0.58) 0%, transparent 62%),
-    radial-gradient(ellipse 42% 50% at 8% 88%, rgba(30, 96, 255, 0.5) 0%, transparent 64%),
-    radial-gradient(ellipse 36% 28% at 52% 48%, rgba(245, 246, 250, 0.9) 0%, transparent 72%),
-    linear-gradient(180deg, #d5def4 0%, #eef0f6 46%, #f3d6cf 100%);
+    radial-gradient(ellipse 58% 72% at 18% 22%, rgba(var(--page-hue), 0.92) 0%, rgba(var(--page-hue), 0.4) 36%, transparent 70%),
+    radial-gradient(ellipse 62% 78% at 92% 18%, rgba(var(--page-hue-deep), 0.72) 0%, rgba(var(--page-hue), 0.34) 40%, transparent 72%),
+    radial-gradient(ellipse 48% 52% at 78% 86%, rgba(var(--page-hue), 0.5) 0%, transparent 62%),
+    radial-gradient(ellipse 42% 50% at 8% 88%, rgba(var(--page-hue-deep), 0.4) 0%, transparent 64%),
+    radial-gradient(ellipse 36% 28% at 52% 48%, rgba(var(--prysm-rgb-cream), 0.9) 0%, transparent 72%),
+    linear-gradient(180deg, var(--page-tint-a) 0%, var(--page-tint-b) 46%, var(--page-tint-a) 100%);
   background-attachment: fixed;
 }
 
@@ -82,10 +215,10 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 22% 36%, rgba(13, 110, 253, 0.78), transparent 74%),
-    radial-gradient(closest-side at 88% 42%, rgba(255, 94, 77, 0.72), transparent 76%),
+    radial-gradient(closest-side at 22% 36%, rgba(var(--page-hue), 0.78), transparent 74%),
+    radial-gradient(closest-side at 88% 42%, rgba(var(--page-hue-deep), 0.6), transparent 76%),
     radial-gradient(closest-side at 54% 8%, rgba(255, 255, 255, 0.5), transparent 62%),
-    radial-gradient(closest-side at 70% 70%, rgba(255, 122, 89, 0.35), transparent 70%);
+    radial-gradient(closest-side at 70% 70%, rgba(var(--page-hue), 0.35), transparent 70%);
   filter: blur(64px);
 }
 
@@ -102,13 +235,20 @@ body::before {
 }
 
 a {
-  color: var(--cobalt-ink);
+  color: var(--prysm-link);
+  text-decoration: underline;
   text-underline-offset: 0.18em;
   transition: color 0.2s var(--ease), opacity 0.2s var(--ease);
 }
 
+/* Low specificity (0,1,0): any later class rule (buttons, nav) keeps its color. */
+:where(a):visited {
+  color: var(--prysm-link-visited);
+}
+
 a:hover {
-  color: var(--cobalt-deep);
+  color: var(--prysm-link-hover);
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible,
@@ -117,50 +257,53 @@ summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--cobalt-deep);
+  /* Brand focus ring: purple inner separator, yellow outer outline. */
+  outline: 3px solid var(--prysm-yellow-500);
   outline-offset: 3px;
-}
-
-.home-hero a:focus-visible,
-.cta-band a:focus-visible,
-.cta-band button:focus-visible {
-  outline-color: var(--white);
+  box-shadow: 0 0 0 3px var(--prysm-purple-900);
 }
 
 h1,
 h2,
 h3,
-h4 {
-  line-height: 1.2;
+h4,
+.type-h1,
+.type-h2,
+.type-h3 {
+  line-height: 1.15;
   margin: 0 0 0.65em;
   color: var(--ink);
   font-weight: 600;
 }
 
-h1 {
+/* .type-h*: the heading look without a heading (brand board samples). */
+h1,
+.type-h1 {
   font-family: var(--font-heading);
   font-optical-sizing: auto;
   font-style: normal;
   font-weight: 700;
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  letter-spacing: 0;
 }
 
-h2 {
+h2,
+.type-h2 {
   font-family: var(--font-heading);
   font-optical-sizing: auto;
   font-style: normal;
   font-weight: 700;
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.875rem, 1.25rem + 2vw, 3rem);
+  letter-spacing: 0;
 }
 
-h3 {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+h3,
+.type-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 
 p,
@@ -196,7 +339,7 @@ dl {
   color: var(--white);
   text-decoration: none;
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: var(--prysm-radius);
 }
 
 .skip-link:focus {
@@ -214,7 +357,7 @@ dl {
   min-height: 100vh;
   margin: 0;
   background:
-    linear-gradient(180deg, rgba(245, 246, 250, 0.18) 0%, rgba(245, 246, 250, 0.48) 26%, rgba(245, 246, 250, 0.78) 58%, rgba(245, 246, 250, 0.88) 100%);
+    linear-gradient(180deg, rgba(var(--prysm-rgb-cream), 0.18) 0%, rgba(var(--prysm-rgb-cream), 0.48) 26%, rgba(var(--prysm-rgb-cream), 0.78) 58%, rgba(var(--prysm-rgb-cream), 0.88) 100%);
   backdrop-filter: saturate(1.2);
   -webkit-backdrop-filter: saturate(1.2);
   border: 0;
@@ -229,12 +372,12 @@ dl {
 /* Live header height (js/site.js measures it; these are fallbacks). Used for
    anchor offsets, the Our Story panels and the pinned card rails. */
 :root {
-  --header-h: 67px;
+  --header-h: 71px;
 }
 
 @media (min-width: 64rem) {
   :root {
-    --header-h: 84px;
+    --header-h: 93px;
   }
 }
 
@@ -242,30 +385,39 @@ html {
   scroll-padding-top: var(--header-h);
 }
 
-/* Pinned on every page: transparent at the top, light frosted glass once
-   content scrolls beneath it (.is-scrolled, toggled by js/site.js). */
+/* Brand page gutters: 20px mobile, 32px from 768, 48px from 1024. */
+:root {
+  --gutter: 20px;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 48px;
+  }
+}
+
+/* Pinned on every page as frosted cream, so the logo and nav always sit on a
+   light surface. Gains a shadow once content scrolls beneath it
+   (.is-scrolled, toggled by js/site.js). */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 60;
-  background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  background-color: var(--glass-strong);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  transition: box-shadow 0.3s var(--ease);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(245, 246, 250, 0.7);
-  border-bottom-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 8px 24px rgba(30, 48, 120, 0.06);
-  backdrop-filter: blur(20px) saturate(1.3);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
-}
-
-/* Open mobile menu: solid enough glass that the menu reads over any photo. */
-.site-header:has(.nav-toggle:checked) {
-  background-color: var(--glass-strong);
-  backdrop-filter: blur(24px) saturate(1.3);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: 0 8px 24px rgba(var(--prysm-rgb-purple-900), 0.06);
 }
 
 .site-header .nav-sublist {
@@ -277,14 +429,13 @@ html {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem 1rem;
-  padding: 0.85rem 1.4rem 0.8rem;
+  padding: 0.85rem var(--gutter) 0.8rem;
 }
 
 .brand {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  max-width: min(11.75rem, 48vw);
   color: var(--ink);
   text-decoration: none;
   order: 1;
@@ -296,11 +447,19 @@ html {
   opacity: 0.82;
 }
 
+/* Phones: the three symbols. From 768px: the full horizontal logo at the brand's
+   360px starting width (the <picture> in each page's header swaps the file). */
 .brand-mark {
   display: block;
-  height: 2.5rem;
   width: auto;
-  max-width: 100%;
+  height: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .brand-mark {
+    width: 22.5rem;
+    height: auto;
+  }
 }
 
 .header-tools {
@@ -327,47 +486,68 @@ html {
 /* Buttons                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/* Brand buttons: purple by default, magenta for Donate, yellow on purple. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.72rem 1.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.58);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.2rem;
+  border: 2px solid var(--prysm-primary-bg);
+  border-radius: var(--prysm-radius);
+  background: var(--prysm-primary-bg);
+  color: var(--prysm-primary-text);
+  font: 700 1rem/1.3 var(--font-body);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(44, 47, 74, 0.08);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  min-height: 2.75rem;
-  transition: box-shadow 0.25s var(--ease-refract), background 0.25s var(--ease-refract), border-color 0.25s var(--ease-refract);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
 .btn:hover {
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
+  background: var(--prysm-primary-hover);
+  border-color: var(--prysm-primary-hover);
+  color: var(--prysm-primary-text);
   text-decoration: none;
-  box-shadow: var(--caustic);
+}
+
+.btn:active {
+  background: var(--prysm-primary-active);
+  border-color: var(--prysm-primary-active);
 }
 
 .btn-donate {
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 8px 28px rgba(255, 94, 77, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  background: var(--prysm-secondary-bg);
+  border-color: var(--prysm-secondary-bg);
+  color: var(--prysm-secondary-text);
 }
 
 .btn-donate:hover {
-  box-shadow: 0 12px 32px rgba(255, 94, 77, 0.32);
+  background: var(--prysm-secondary-hover);
+  border-color: var(--prysm-secondary-hover);
+  color: var(--prysm-secondary-text);
 }
 
-.btn-donate:focus-visible {
-  outline-color: var(--cobalt-deep);
+.btn-donate:active {
+  background: var(--prysm-secondary-active);
+  border-color: var(--prysm-secondary-active);
+}
+
+/* Purple surfaces: every button, Donate included, is yellow. */
+:is(.home-hero, .cta-band, .theme-secure) .btn {
+  background: var(--prysm-on-dark-action);
+  border-color: var(--prysm-on-dark-action);
+  color: var(--prysm-on-dark-action-text);
+}
+
+:is(.home-hero, .cta-band, .theme-secure) .btn:hover {
+  background: var(--prysm-on-dark-action-hover);
+  border-color: var(--prysm-on-dark-action-hover);
+}
+
+:is(.home-hero, .cta-band, .theme-secure) .btn:active {
+  background: var(--prysm-on-dark-action-active);
+  border-color: var(--prysm-on-dark-action-active);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -378,6 +558,7 @@ html {
   position: absolute;
   width: 1px;
   height: 1px;
+  min-height: 0;
   padding: 0;
   margin: -1px;
   overflow: hidden;
@@ -391,13 +572,11 @@ html {
   align-items: center;
   padding: 0.45rem 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
+  border-radius: var(--prysm-radius);
   background: rgba(255, 255, 255, 0.55);
   color: var(--ink);
-  font-size: 0.68rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   cursor: pointer;
   transition: background 0.2s var(--ease-refract), box-shadow 0.2s var(--ease-refract);
 }
@@ -416,8 +595,9 @@ html {
 }
 
 .nav-toggle:focus-visible + .nav-toggle-label {
-  outline: 2px solid var(--cobalt-deep);
-  outline-offset: 2px;
+  outline: 3px solid var(--prysm-yellow-500);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--prysm-purple-900);
 }
 
 [hidden] {
@@ -454,10 +634,8 @@ html {
   background: none;
   border: 0;
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
   text-align: left;
   transition: opacity 0.2s var(--ease), color 0.2s var(--ease);
@@ -497,10 +675,8 @@ html {
   padding: 0.32rem 0.15rem;
   color: var(--ink-soft);
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
 }
 
 .nav-sublist a:hover {
@@ -524,18 +700,22 @@ html {
     gap: 0.6rem;
   }
 
-  .brand-mark {
-    height: clamp(2.1rem, 9vw, 2.5rem);
-  }
-
   .nav-toggle ~ .header-tools .header-login {
     display: none;
   }
 
+  /* Headers without a menu (proposal.html) keep Member login beside Donate;
+     on the narrowest phones the pair wraps instead of overflowing. */
+  .header-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.25rem;
+  }
+
   .header-tools .btn,
   .nav-toggle-label {
-    min-height: 2.5rem;
-    padding: 0.45rem 1rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
   }
 
   .site-nav {
@@ -547,7 +727,7 @@ html {
     /* --nav-top: where the header ends on screen (set by js/site.js on open). */
     height: calc(100svh - var(--nav-top, var(--header-h)) + 1px);
     height: calc(100dvh - var(--nav-top, var(--header-h)) + 1px);
-    padding: 0.25rem 1.4rem 0;
+    padding: 0.25rem var(--gutter) 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--mist);
@@ -564,7 +744,7 @@ html {
   }
 
   .nav-list > li {
-    border-bottom: 1px solid rgba(44, 47, 74, 0.1);
+    border-bottom: 1px solid rgba(var(--prysm-rgb-purple-900), 0.1);
   }
 
   .nav-list > li > a,
@@ -574,9 +754,6 @@ html {
     justify-content: space-between;
     padding: 1.1rem 0.15rem;
     font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-transform: none;
   }
 
   .nav-sub > summary::after {
@@ -596,7 +773,6 @@ html {
 
   .nav-sublist a {
     padding: 0.6rem 0;
-    font-size: 1rem;
   }
 
   .nav-sublist a[aria-current="page"],
@@ -615,7 +791,7 @@ html {
   gap: 0.75rem;
   margin-top: auto;
   padding: 1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, rgba(245, 246, 250, 0), var(--mist) 1.25rem);
+  background: linear-gradient(180deg, rgba(var(--prysm-rgb-cream), 0), var(--mist) 1.25rem);
 }
 
 .nav-actions .btn {
@@ -643,21 +819,7 @@ html {
   .header-inner {
     flex-wrap: wrap;
     align-items: center;
-    padding: 0.95rem 2.1rem 0.9rem;
-  }
-
-  .brand {
-    max-width: none;
-  }
-
-  .brand-mark {
-    height: 3.1rem;
-  }
-
-  .nav-list > li > a,
-  .nav-sub > summary {
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    padding: 0.75rem 2.1rem;
   }
 
   .header-tools {
@@ -683,13 +845,13 @@ html {
     z-index: 30;
     top: calc(100% + 0.45rem);
     left: 50%;
-    min-width: 15rem;
+    min-width: 17.5rem;
     padding: 0.7rem 0.9rem;
-    background: rgba(245, 246, 250, 0.92);
+    background: rgba(var(--prysm-rgb-cream), 0.92);
     backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
-    border-radius: 1rem;
-    box-shadow: 0 18px 40px rgba(44, 47, 74, 0.12);
+    border-radius: var(--prysm-radius);
+    box-shadow: 0 18px 40px rgba(var(--prysm-rgb-purple-900), 0.12);
     transform: translateX(-50%);
     display: none;
   }
@@ -707,16 +869,6 @@ html {
     gap: 0.7rem 1.15rem;
   }
 
-  .brand-mark {
-    height: 3.35rem;
-  }
-
-  .nav-list > li > a,
-  .nav-sub > summary {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-  }
-
   .nav-list {
     gap: 0.15rem 1.35rem;
   }
@@ -729,13 +881,13 @@ html {
 .wrap {
   max-width: 48rem;
   margin: 0 auto;
-  padding: 0 1.4rem;
+  padding: 0 var(--gutter);
 }
 
 .wrap-wide {
-  max-width: 72rem;
+  max-width: var(--prysm-content-max);
   margin: 0 auto;
-  padding: 0 1.4rem;
+  padding: 0 var(--gutter);
 }
 
 main {
@@ -773,9 +925,9 @@ main > .wrap-wide + .wrap {
   padding: 1.4rem 1.3rem 0;
   margin-bottom: 0;
   background:
-    radial-gradient(ellipse 72% 88% at 78% 46%, rgba(255, 94, 77, 0.78) 0%, rgba(255, 122, 89, 0.38) 36%, transparent 68%),
-    radial-gradient(ellipse 48% 62% at 58% 38%, rgba(13, 110, 253, 0.42) 0%, transparent 64%),
-    radial-gradient(ellipse 50% 55% at 12% 88%, rgba(30, 96, 255, 0.22) 0%, transparent 70%);
+    radial-gradient(ellipse 72% 88% at 78% 46%, rgba(var(--page-hue-deep), 0.78) 0%, rgba(var(--page-hue-deep), 0.38) 36%, transparent 68%),
+    radial-gradient(ellipse 48% 62% at 58% 38%, rgba(var(--page-hue), 0.42) 0%, transparent 64%),
+    radial-gradient(ellipse 50% 55% at 12% 88%, rgba(var(--page-hue), 0.22) 0%, transparent 70%);
 }
 
 .hero-art {
@@ -798,13 +950,12 @@ main > .wrap-wide + .wrap {
   inset: 12% 8% -6% 8%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 40% 55%, rgba(13, 110, 253, 0.45) 0%, transparent 62%),
-    radial-gradient(ellipse at 70% 70%, rgba(255, 94, 77, 0.5) 0%, transparent 64%);
+    radial-gradient(ellipse at 40% 55%, rgba(var(--page-hue), 0.45) 0%, transparent 62%),
+    radial-gradient(ellipse at 70% 70%, rgba(var(--page-hue-deep), 0.5) 0%, transparent 64%);
   filter: blur(36px);
 }
 
-.hero-image,
-.hero-fist {
+.hero-image {
   grid-area: 1 / 1;
   position: relative;
   z-index: 1;
@@ -820,8 +971,8 @@ main > .wrap-wide + .wrap {
   opacity: 0;
   transition: opacity 1s ease-in-out;
   filter:
-    drop-shadow(0 18px 40px rgba(13, 110, 253, 0.32))
-    drop-shadow(0 10px 28px rgba(255, 94, 77, 0.28));
+    drop-shadow(0 18px 40px rgba(var(--page-hue), 0.32))
+    drop-shadow(0 10px 28px rgba(var(--page-hue-deep), 0.28));
 }
 .hero-image {
   transform: scale(var(--hero-scale, 1));
@@ -850,8 +1001,8 @@ main > .wrap-wide + .wrap {
   z-index: -1;
   inset: -28% -18% -16% -22%;
   background:
-    radial-gradient(ellipse 70% 65% at 62% 42%, rgba(13, 110, 253, 0.4) 0%, transparent 70%),
-    radial-gradient(ellipse 80% 70% at 78% 55%, rgba(255, 94, 77, 0.38) 0%, rgba(255, 122, 89, 0.22) 42%, transparent 74%);
+    radial-gradient(ellipse 70% 65% at 62% 42%, rgba(var(--page-hue), 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 70% at 78% 55%, rgba(var(--page-hue-deep), 0.38) 0%, rgba(var(--page-hue-deep), 0.22) 42%, transparent 74%);
   pointer-events: none;
   filter: blur(8px);
 }
@@ -865,10 +1016,10 @@ main > .wrap-wide + .wrap {
   font-weight: 700;
   font-size: clamp(2.8rem, 8vw, 5.1rem);
   line-height: 0.9;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
   color: var(--white);
   text-transform: none;
-  text-shadow: 0 10px 32px rgba(13, 50, 160, 0.35);
+  text-shadow: 0 10px 32px rgba(var(--prysm-rgb-purple-900), 0.35);
 }
 
 .hero-copy .hero-org {
@@ -881,10 +1032,10 @@ main > .wrap-wide + .wrap {
   font-weight: 100;
   font-size: clamp(1.05rem, 1.7vw, 1.45rem);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--white);
   text-transform: none;
-  text-shadow: 0 8px 24px rgba(13, 50, 160, 0.3);
+  text-shadow: 0 8px 24px rgba(var(--prysm-rgb-purple-900), 0.3);
 }
 
 .hero-copy .lede {
@@ -893,7 +1044,7 @@ main > .wrap-wide + .wrap {
   max-width: 35rem;
   margin-left: auto;
   text-align: right;
-  text-shadow: 0 6px 20px rgba(13, 40, 120, 0.3);
+  text-shadow: 0 6px 20px rgba(var(--prysm-rgb-purple-900), 0.3);
 }
 
 .hero-actions {
@@ -904,12 +1055,8 @@ main > .wrap-wide + .wrap {
   margin: 1.35rem 0 0;
 }
 
-.home-hero a {
+.home-hero a:not(.btn) {
   color: var(--white);
-}
-
-.home-hero a.btn {
-  color: var(--ink);
 }
 
 @media (min-width: 64rem) {
@@ -918,10 +1065,10 @@ main > .wrap-wide + .wrap {
     align-items: stretch;
     gap: 0;
     padding: 0;
-    min-height: calc(100svh - 5.26rem);
+    min-height: calc(100svh - var(--header-h));
     background:
-      radial-gradient(ellipse 70% 90% at 82% 44%, rgba(255, 94, 77, 0.72) 0%, rgba(255, 122, 89, 0.34) 40%, transparent 66%),
-      radial-gradient(ellipse 42% 58% at 58% 36%, rgba(13, 110, 253, 0.38) 0%, transparent 62%);
+      radial-gradient(ellipse 70% 90% at 82% 44%, rgba(var(--page-hue-deep), 0.72) 0%, rgba(var(--page-hue-deep), 0.34) 40%, transparent 66%),
+      radial-gradient(ellipse 42% 58% at 58% 36%, rgba(var(--page-hue), 0.38) 0%, transparent 62%);
   }
 
   .hero-art,
@@ -939,8 +1086,7 @@ main > .wrap-wide + .wrap {
     align-items: end;
   }
 
-  .hero-image,
-  .hero-fist {
+  .hero-image {
     width: 100%;
     height: auto;
     max-width: 100%;
@@ -971,8 +1117,7 @@ main > .wrap-wide + .wrap {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-image,
-  .hero-image.is-active,
-  .hero-fist {
+  .hero-image.is-active {
     transition: none;
     opacity: 0;
   }
@@ -1004,11 +1149,9 @@ main > .wrap-wide + .wrap {
 
 .chapter-kicker {
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #b8381f;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--prysm-magenta-500);
   margin-bottom: 0.45rem;
 }
 
@@ -1017,7 +1160,7 @@ main > .wrap-wide + .wrap {
   font-weight: 700;
   font-size: clamp(1.55rem, 4vw, 2.35rem);
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   color: var(--ink);
   margin: 0 0 0.75rem;
 }
@@ -1036,7 +1179,7 @@ main > .wrap-wide + .wrap {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
   background: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 12px 32px rgba(44, 47, 74, 0.05);
+  box-shadow: 0 12px 32px rgba(var(--prysm-rgb-purple-900), 0.05);
   backdrop-filter: blur(10px);
   transition: box-shadow 0.25s var(--ease-refract), border-color 0.25s var(--ease-refract);
 }
@@ -1096,16 +1239,16 @@ section > .card + .card {
   padding: 1.1rem 1.2rem;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 1.25rem;
+  border-radius: var(--prysm-radius);
   background:
-    linear-gradient(145deg, rgba(30, 96, 255, 0.55), rgba(255, 94, 77, 0.62));
+    linear-gradient(145deg, rgba(var(--page-hue), 0.55), rgba(var(--page-hue-deep), 0.62));
   color: var(--white);
   text-align: center;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.4;
-  box-shadow: 0 14px 36px rgba(30, 96, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(var(--page-hue), 0.16);
 }
 
 .placeholder-media::after {
@@ -1149,7 +1292,7 @@ section > .card + .card {
   display: grid;
   place-items: center;
   aspect-ratio: 640 / 437;
-  border-radius: 1.25rem;
+  border-radius: var(--prysm-radius);
 }
 
 /* The bottom feather lives on this layer only, so the play button above it keeps
@@ -1159,11 +1302,11 @@ section > .card + .card {
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  border-radius: 1.25rem;
+  border-radius: var(--prysm-radius);
   background:
-    radial-gradient(ellipse 68% 88% at 22% 20%, rgba(30, 96, 255, 0.82) 0%, rgba(13, 110, 253, 0.4) 38%, transparent 72%),
-    radial-gradient(ellipse 72% 94% at 84% 74%, rgba(255, 94, 77, 0.8) 0%, rgba(255, 122, 89, 0.38) 42%, transparent 74%),
-    linear-gradient(145deg, rgba(30, 96, 255, 0.5), rgba(255, 94, 77, 0.58));
+    radial-gradient(ellipse 68% 88% at 22% 20%, rgba(var(--page-hue), 0.82) 0%, rgba(var(--page-hue), 0.4) 38%, transparent 72%),
+    radial-gradient(ellipse 72% 94% at 84% 74%, rgba(var(--page-hue-deep), 0.8) 0%, rgba(var(--page-hue-deep), 0.38) 42%, transparent 74%),
+    linear-gradient(145deg, rgba(var(--page-hue), 0.5), rgba(var(--page-hue-deep), 0.58));
   -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
 }
@@ -1219,7 +1362,7 @@ section > .card + .card {
 }
 
 .film-duotone::after {
-  background: linear-gradient(150deg, var(--tangerine), var(--coral));
+  background: linear-gradient(150deg, var(--cobalt), var(--coral));
   mix-blend-mode: screen;
   opacity: 0.62;
   transition: filter 0.35s var(--ease);
@@ -1238,7 +1381,7 @@ section > .card + .card {
   background: rgba(255, 255, 255, 0.58);
   color: var(--ink);
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(44, 47, 74, 0.08);
+  box-shadow: 0 8px 24px rgba(var(--prysm-rgb-purple-900), 0.08);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   transition: background 0.25s var(--ease-refract), box-shadow 0.25s var(--ease-refract);
@@ -1253,7 +1396,7 @@ section > .card + .card {
   outline: 3px solid var(--white);
   outline-offset: 3px;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 0 7px rgba(22, 58, 154, 0.62), 0 12px 32px rgba(44, 47, 74, 0.2);
+  box-shadow: 0 0 0 7px rgba(var(--prysm-rgb-purple-700), 0.62), 0 12px 32px rgba(var(--prysm-rgb-purple-900), 0.2);
 }
 
 .film-play-glyph {
@@ -1287,7 +1430,7 @@ section > .card + .card {
   width: 100%;
   height: 100%;
   border: 0;
-  border-radius: 1.25rem;
+  border-radius: var(--prysm-radius);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1300,23 +1443,24 @@ section > .card + .card {
 
 .cta-band {
   padding: 2.1rem 1.5rem;
-  border-radius: 1.7rem;
+  border-radius: var(--prysm-radius);
   border: 1px solid rgba(255, 255, 255, 0.28);
   text-align: center;
-  color: var(--white);
+  color: var(--prysm-cream);
   background:
-    radial-gradient(ellipse 80% 120% at 12% 20%, rgba(30, 96, 255, 0.92), transparent 55%),
-    radial-gradient(ellipse 80% 120% at 92% 80%, rgba(255, 94, 77, 0.88), transparent 58%),
-    linear-gradient(120deg, #1e60ff, #0d6efd 42%, #ff5e4d);
+    radial-gradient(ellipse 80% 120% at 12% 20%, rgba(var(--prysm-rgb-purple-500), 0.85), transparent 55%),
+    radial-gradient(ellipse 80% 120% at 92% 80%, rgba(var(--prysm-rgb-purple-500), 0.6), transparent 58%),
+    linear-gradient(120deg, var(--prysm-purple-900), var(--prysm-purple-700) 50%, var(--prysm-purple-900));
 }
 
 .cta-band h2,
 .cta-band p {
-  color: var(--white);
+  color: var(--prysm-cream);
 }
 
+/* Full-strength cream: translucent text over magenta drops below 4.5:1. */
 .cta-band p {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--prysm-cream);
   max-width: 38rem;
   margin-left: auto;
   margin-right: auto;
@@ -1358,7 +1502,7 @@ section > .card + .card {
 
 hr {
   border: 0;
-  border-top: 1px solid rgba(44, 47, 74, 0.12);
+  border-top: 1px solid rgba(var(--prysm-rgb-purple-900), 0.12);
   margin: 2rem 0;
 }
 
@@ -1374,36 +1518,41 @@ form {
   margin-right: auto;
 }
 
+/* Brand fields: bold sentence-case labels, white boxed inputs. Focus uses the
+   site-wide yellow/purple ring (see input:focus-visible near the top). */
+/* "(required)" sits on the label's line; the field takes the full row below. */
 label {
-  display: grid;
-  gap: 0.28rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--ink);
+}
+
+label > :is(input, textarea) {
+  flex: 1 0 100%;
 }
 
 input,
 textarea {
   width: 100%;
-  padding: 0.45rem 0 0.5rem;
-  border: 0;
-  border-bottom: 1px solid rgba(44, 47, 74, 0.45);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--prysm-border);
+  border-radius: var(--prysm-radius);
+  background: var(--prysm-surface);
+  color: var(--prysm-text);
   font: inherit;
   font-size: 1rem;
-  letter-spacing: 0;
-  text-transform: none;
   font-weight: 400;
 }
 
-input:focus,
-textarea:focus {
-  outline: none;
-  border-bottom-color: var(--cobalt-deep);
+/* Set by js/proposal.js on required fields left empty; the status message
+   above the form says what to fix. */
+[aria-invalid="true"] {
+  border-color: var(--prysm-error);
 }
 
 textarea {
@@ -1413,8 +1562,6 @@ textarea {
 
 .req {
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: none;
   color: var(--ink-faint);
 }
 
@@ -1432,8 +1579,21 @@ textarea {
   margin: 0;
   padding: 2.1rem 0 2.4rem;
   border-top: 1px solid rgba(255, 255, 255, 0.35);
-  background: linear-gradient(180deg, rgba(245, 246, 250, 0.2), rgba(245, 246, 250, 0.55));
+  background: linear-gradient(180deg, rgba(var(--prysm-rgb-cream), 0.2), rgba(var(--prysm-rgb-cream), 0.55));
   border-radius: 0;
+}
+
+/* The linked elephants sign off every page (brand guide: they live in a hero
+   or footer, not the header). Decorative: the header logo names PrYSM. */
+.footer-mark {
+  width: min(100% - 2 * var(--gutter), 36rem);
+  margin: 0 auto 2.5rem;
+}
+
+.footer-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .footer-grid {
@@ -1445,14 +1605,14 @@ textarea {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
-    padding-left: 2.1rem;
-    padding-right: 2.1rem;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
   }
 
   .wrap,
   .wrap-wide {
-    padding-left: 2.1rem;
-    padding-right: 2.1rem;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
   }
 }
 
@@ -1468,8 +1628,7 @@ textarea {
   margin: 0;
 }
 
-/* Phones: two clearly separated blocks, tighter rhythm, full-width actions,
-   and "(required)" on the same line as its label. */
+/* Phones: two clearly separated blocks, tighter rhythm, full-width actions. */
 @media (max-width: 47.99rem) {
   .site-footer {
     padding: 3rem 0 2.5rem;
@@ -1481,7 +1640,7 @@ textarea {
 
   .footer-grid > div + div {
     padding-top: 2.25rem;
-    border-top: 1px solid rgba(44, 47, 74, 0.12);
+    border-top: 1px solid rgba(var(--prysm-rgb-purple-900), 0.12);
   }
 
   .site-footer h2 {
@@ -1505,17 +1664,6 @@ textarea {
   .site-footer form {
     gap: 1.1rem;
   }
-
-  .site-footer label {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.45rem;
-  }
-
-  .site-footer label input {
-    flex: 1 0 100%;
-  }
 }
 
 .site-footer address {
@@ -1537,7 +1685,7 @@ blockquote {
   border-left: 2px solid var(--coral);
   color: var(--ink-soft);
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
 }
 
 blockquote .meta {
@@ -1547,6 +1695,10 @@ blockquote .meta {
 
 code {
   font-size: 0.9em;
+}
+
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1616,75 +1768,20 @@ html:has(body.page-story)::-webkit-scrollbar {
 :root {
   --step-display: clamp(1.9rem, 4.2vw, 3.2rem);
   --step-display-sm: clamp(1.45rem, 2.8vw, 2.15rem);
-  --step-h2: clamp(1.55rem, 2.8vw, 2.25rem);
+  --step-h2: clamp(1.875rem, 1.25rem + 2vw, 3rem); /* brand H2 */
   --space-section: clamp(3.5rem, 8vw, 6.5rem);
   --space-block: clamp(1.5rem, 3vw, 2.25rem);
-  --measure: 40rem;
+  --measure: var(--prysm-reading-max);
   --rail-top: var(--header-h);
-  /* Page washes (overridden per page below). RGB triplets. */
-  --wash-1: 13, 110, 253;
-  --wash-2: 30, 96, 255;
-  --wash-3: 255, 94, 77;
-}
-
-body.page-story { --wash-1: 13, 110, 253; --wash-2: 30, 96, 255; --wash-3: 22, 58, 154; }
-body.page-community { --wash-1: 255, 94, 77; --wash-2: 255, 122, 89; --wash-3: 255, 94, 77; }
-body.page-campaigns { --wash-1: 255, 94, 77; --wash-2: 255, 122, 89; --wash-3: 13, 110, 253; }
-body.page-rice { --wash-1: 30, 96, 255; --wash-2: 22, 58, 154; --wash-3: 30, 96, 255; }
-body.page-oc { --wash-1: 255, 122, 89; --wash-2: 255, 94, 77; --wash-3: 255, 122, 89; }
-body.page-announcements { --wash-1: 30, 96, 255; --wash-2: 22, 58, 154; --wash-3: 30, 96, 255; }
-
-/* Page atmosphere: bias the shared mesh toward each page's lead color. */
-body.page-community,
-body.page-oc {
-  background-image:
-    radial-gradient(ellipse 62% 74% at 88% 16%, rgba(255, 94, 77, 0.95) 0%, rgba(255, 122, 89, 0.5) 40%, transparent 72%),
-    radial-gradient(ellipse 58% 60% at 14% 90%, rgba(255, 122, 89, 0.75) 0%, transparent 66%),
-    radial-gradient(ellipse 40% 46% at 10% 16%, rgba(30, 96, 255, 0.35) 0%, transparent 64%),
-    radial-gradient(ellipse 40% 32% at 52% 48%, rgba(245, 246, 250, 0.92) 0%, transparent 72%),
-    linear-gradient(180deg, #f6dcd4 0%, #f3eeee 46%, #f8d9c9 100%);
-}
-
-body.page-community::before,
-body.page-oc::before {
-  background:
-    radial-gradient(closest-side at 80% 30%, rgba(255, 94, 77, 0.7), transparent 74%),
-    radial-gradient(closest-side at 22% 78%, rgba(255, 122, 89, 0.55), transparent 76%),
-    radial-gradient(closest-side at 54% 8%, rgba(255, 255, 255, 0.5), transparent 62%);
-}
-
-body.page-story,
-body.page-rice {
-  background-image:
-    radial-gradient(ellipse 62% 76% at 16% 18%, rgba(13, 110, 253, 0.95) 0%, rgba(30, 96, 255, 0.45) 38%, transparent 70%),
-    radial-gradient(ellipse 56% 64% at 90% 30%, rgba(30, 96, 255, 0.6) 0%, transparent 70%),
-    radial-gradient(ellipse 44% 50% at 82% 90%, rgba(255, 94, 77, 0.32) 0%, transparent 64%),
-    radial-gradient(ellipse 40% 32% at 52% 50%, rgba(245, 246, 250, 0.92) 0%, transparent 72%),
-    linear-gradient(180deg, #d3ddf6 0%, #edf0f7 50%, #e6e9f6 100%);
-}
-
-body.page-rice {
-  background-image:
-    radial-gradient(ellipse 64% 76% at 18% 14%, rgba(22, 58, 154, 0.85) 0%, rgba(30, 96, 255, 0.45) 40%, transparent 72%),
-    radial-gradient(ellipse 56% 64% at 92% 24%, rgba(30, 96, 255, 0.7) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 32% at 52% 50%, rgba(245, 246, 250, 0.92) 0%, transparent 72%),
-    linear-gradient(180deg, #cfd8f2 0%, #eceff7 52%, #e3e7f4 100%);
-}
-
-body.page-story::before,
-body.page-rice::before {
-  background:
-    radial-gradient(closest-side at 22% 30%, rgba(13, 110, 253, 0.75), transparent 74%),
-    radial-gradient(closest-side at 86% 40%, rgba(30, 96, 255, 0.5), transparent 76%),
-    radial-gradient(closest-side at 54% 8%, rgba(255, 255, 255, 0.5), transparent 62%);
+  /* Page washes (--wash-1/2/3) derive from the page hue: see the body rule. */
 }
 
 /* Skeleton ----------------------------------------------------------------- */
 
 .u-page {
-  max-width: 76rem;
+  max-width: var(--prysm-content-max);
   margin: 0 auto;
-  padding: 1.85rem 1.4rem 0;
+  padding: 1.85rem var(--gutter) 0;
 }
 
 .u-section {
@@ -1705,11 +1802,11 @@ body.page-rice::before {
   display: block;
   margin: 0 0 1rem;
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   font-size: var(--step-display);
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -1737,8 +1834,8 @@ body.page-rice::before {
     radial-gradient(ellipse 70% 90% at 0% 0%, rgba(var(--wash-1), 0.5), transparent 62%),
     radial-gradient(ellipse 60% 80% at 100% 100%, rgba(var(--wash-2), 0.42), transparent 64%),
     radial-gradient(ellipse 50% 60% at 100% 0%, rgba(var(--wash-3), 0.2), transparent 70%),
-    linear-gradient(160deg, rgba(245, 246, 250, 0.9), rgba(245, 246, 250, 0.72));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 60px rgba(30, 48, 120, 0.1);
+    linear-gradient(160deg, rgba(var(--prysm-rgb-cream), 0.9), rgba(var(--prysm-rgb-cream), 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 60px rgba(var(--prysm-rgb-purple-900), 0.1);
   overflow: hidden;
 }
 
@@ -1747,20 +1844,20 @@ body.page-rice::before {
     radial-gradient(ellipse 75% 95% at 0% 0%, rgba(var(--wash-1), 0.62), transparent 62%),
     radial-gradient(ellipse 70% 90% at 100% 100%, rgba(var(--wash-2), 0.55), transparent 64%),
     radial-gradient(ellipse 55% 60% at 100% 0%, rgba(var(--wash-3), 0.28), transparent 70%),
-    linear-gradient(160deg, rgba(245, 246, 250, 0.82), rgba(245, 246, 250, 0.6));
+    linear-gradient(160deg, rgba(var(--prysm-rgb-cream), 0.82), rgba(var(--prysm-rgb-cream), 0.6));
 }
 
 .u-wash--light {
   background:
     radial-gradient(ellipse 70% 90% at 100% 0%, rgba(var(--wash-1), 0.26), transparent 64%),
     radial-gradient(ellipse 60% 80% at 0% 100%, rgba(var(--wash-2), 0.2), transparent 64%),
-    linear-gradient(160deg, rgba(245, 246, 250, 0.94), rgba(245, 246, 250, 0.82));
+    linear-gradient(160deg, rgba(var(--prysm-rgb-cream), 0.94), rgba(var(--prysm-rgb-cream), 0.82));
 }
 
 .u-mist {
   padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
   border-radius: var(--radius-canvas);
-  background: rgba(245, 246, 250, 0.78);
+  background: rgba(var(--prysm-rgb-cream), 0.78);
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
@@ -1812,6 +1909,15 @@ body.page-rice::before {
   text-align: center;
 }
 
+/* Optional supporting art above the title (Our Story: the small lotus, as
+   supplied in purple, the text ink). Decorative; one motif per page. */
+.u-masthead-art {
+  display: block;
+  width: clamp(6.5rem, 14vw, 10rem);
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+
 .u-masthead h1 {
   max-width: 22ch;
   margin: 0 0 0.75rem;
@@ -1841,7 +1947,7 @@ body.page-rice::before {
   border-radius: var(--radius-card);
   border: 1px solid var(--glass-border);
   background: var(--glass-interactive);
-  box-shadow: 0 16px 40px rgba(30, 48, 120, 0.14);
+  box-shadow: 0 16px 40px rgba(var(--prysm-rgb-purple-900), 0.14);
 }
 
 .u-photo img {
@@ -1884,8 +1990,8 @@ body.page-rice::before {
   background:
     radial-gradient(ellipse 80% 90% at 0% 0%, rgba(var(--wash-1), 0.2), transparent 64%),
     radial-gradient(ellipse 70% 80% at 100% 100%, rgba(var(--wash-2), 0.16), transparent 66%),
-    linear-gradient(160deg, #f8f9fc, #eef1f8);
-  box-shadow: inset 0 0 0 1px rgba(44, 47, 74, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    linear-gradient(160deg, var(--prysm-white), var(--prysm-purple-50));
+  box-shadow: inset 0 0 0 1px rgba(var(--prysm-rgb-purple-900), 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .u-frame::after {
@@ -1991,10 +2097,8 @@ body.page-rice::before {
 .u-quote-band .meta {
   margin-top: 1.4rem;
   color: var(--ink);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
+  font-weight: 700;
+  font-size: 0.875rem;
 }
 
 /* Statement band ------------------------------------------------------------ */
@@ -2055,8 +2159,8 @@ body.page-rice::before {
 
 .u-sheet .u-photo {
   aspect-ratio: 4 / 3;
-  border-radius: 0.85rem;
-  box-shadow: 0 8px 22px rgba(30, 48, 120, 0.1);
+  border-radius: var(--prysm-radius);
+  box-shadow: 0 8px 22px rgba(var(--prysm-rgb-purple-900), 0.1);
 }
 
 /* Cards (shared polish) ----------------------------------------------------- */
@@ -2066,7 +2170,7 @@ body.page-rice::before {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
   background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 12px 32px rgba(44, 47, 74, 0.06);
+  box-shadow: 0 12px 32px rgba(var(--prysm-rgb-purple-900), 0.06);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: transform 0.35s var(--ease-refract), box-shadow 0.35s var(--ease-refract);
@@ -2075,7 +2179,7 @@ body.page-rice::before {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .u-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 16px 40px rgba(30, 96, 255, 0.14), 0 0 24px rgba(255, 94, 77, 0.1);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 16px 40px rgba(var(--page-hue), 0.14), 0 0 24px rgba(var(--page-hue-deep), 0.1);
   }
 }
 
@@ -2100,7 +2204,7 @@ body.page-rice::before {
   position: relative;
   counter-increment: u-num;
   padding: 0.85rem 0 0.85rem 3rem;
-  border-top: 1px solid rgba(44, 47, 74, 0.1);
+  border-top: 1px solid rgba(var(--prysm-rgb-purple-900), 0.1);
 }
 
 .u-numeral-list > li:first-child {
@@ -2120,7 +2224,7 @@ body.page-rice::before {
 }
 
 body.page-oc .u-numeral-list > li::before {
-  color: #b8381f;
+  color: var(--prysm-magenta-500);
 }
 
 /* Rail ---------------------------------------------------------------------- */
@@ -2183,7 +2287,7 @@ body.page-oc .u-numeral-list > li::before {
 }
 
 body.page-oc .u-rail--numbered .u-rail-card::before {
-  color: #b8381f;
+  color: var(--prysm-magenta-500);
 }
 
 .u-rail-card .u-frame,
@@ -2200,7 +2304,7 @@ body.page-oc .u-rail--numbered .u-rail-card::before {
   font-weight: 700;
   font-size: clamp(1.25rem, 2.2vw, 1.6rem);
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -2209,7 +2313,7 @@ body.page-oc .u-rail--numbered .u-rail-card::before {
   font-weight: 700;
   font-size: clamp(1.9rem, 3.4vw, 2.5rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   text-transform: none;
   color: var(--ink);
 }
@@ -2272,7 +2376,7 @@ body.page-oc .u-rail--numbered .u-rail-card::before {
   font-size: clamp(1.2rem, 1.7vw, 1.45rem);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-transform: none;
 }
 
@@ -2311,7 +2415,7 @@ body.page-oc .u-rail--numbered .u-rail-card::before {
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.05;
   text-transform: none;
   color: var(--ink);
@@ -2341,9 +2445,9 @@ body.page-oc .u-rail--numbered .u-rail-card::before {
 
 .u-cta--hot {
   background:
-    radial-gradient(ellipse 75% 110% at 0% 0%, rgba(255, 122, 89, 0.95), transparent 64%),
-    radial-gradient(ellipse 75% 110% at 100% 100%, rgba(255, 94, 77, 0.75), transparent 64%),
-    linear-gradient(120deg, #ffb39f, #ff9a80 50%, #ffa48c);
+    radial-gradient(ellipse 75% 110% at 0% 0%, rgba(var(--prysm-rgb-yellow-500), 0.95), transparent 64%),
+    radial-gradient(ellipse 75% 110% at 100% 100%, rgba(var(--prysm-rgb-yellow-100), 0.85), transparent 64%),
+    linear-gradient(120deg, var(--prysm-yellow-100), var(--prysm-yellow-500) 50%, var(--prysm-yellow-600));
 }
 
 /* Static cards -------------------------------------------------------------- */
@@ -2388,7 +2492,7 @@ body.page-oc .u-rail--numbered .u-rail-card::before {
 
 body:is(.page-story, .page-community, .page-networks, .page-campaigns, .page-rice, .page-oc) {
   --space-section: clamp(4.5rem, 10vw, 9rem);
-  --step-h2: clamp(1.75rem, 3vw, 2.6rem);
+  --step-h2: clamp(1.875rem, 1.25rem + 2vw, 3rem); /* brand H2 */
 }
 
 /* Breathing room between the opening card and a page's first text section
@@ -2405,7 +2509,7 @@ body:is(.page-community, .page-campaigns) :is(.u-split-text, .u-column, .u-measu
   margin-bottom: 1.1rem;
   font-size: var(--step-h2);
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-quote-band,
@@ -2443,7 +2547,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -2469,7 +2573,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   font-size: clamp(1.25rem, 1.9vw, 1.55rem);
   font-weight: 500;
   line-height: 1.42;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -2552,7 +2656,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
 }
 
 .u-rail-card :is(.u-frame, .u-photo) {
-  border-radius: calc(var(--radius-card) - 0.45rem);
+  border-radius: var(--prysm-radius);
 }
 
 .u-rail-card > :not(.u-frame):not(.u-photo) {
@@ -2577,7 +2681,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
 .u-rail-statement {
   font-size: clamp(1.15rem, 1.5vw, 1.35rem);
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
 
 .u-rail--numbered .u-rail-statement::before {
@@ -2681,14 +2785,14 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   background:
     radial-gradient(ellipse 90% 120% at 100% 0%, rgba(var(--wash-1), 0.22), transparent 70%),
     rgba(255, 255, 255, 0.72);
-  box-shadow: 0 12px 32px rgba(44, 47, 74, 0.06);
+  box-shadow: 0 12px 32px rgba(var(--prysm-rgb-purple-900), 0.06);
 }
 
 .u-inline-cta p {
   flex: 1 1 16rem;
   margin: 0;
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: 1.08rem;
   line-height: 1.4;
   color: var(--ink);
@@ -2708,7 +2812,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   max-width: 48rem;
   margin: 0 auto;
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(1.2rem, 2vw, 1.5rem);
   line-height: 1.45;
   text-align: center;
@@ -2724,11 +2828,11 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
 /* Question accordion (NVDA training) */
 
 .u-faq {
-  border-top: 1px solid rgba(44, 47, 74, 0.14);
+  border-top: 1px solid rgba(var(--prysm-rgb-purple-900), 0.14);
 }
 
 .u-faq-item {
-  border-bottom: 1px solid rgba(44, 47, 74, 0.14);
+  border-bottom: 1px solid rgba(var(--prysm-rgb-purple-900), 0.14);
 }
 
 .u-faq-item > summary {
@@ -2750,7 +2854,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   font-family: var(--font-heading);
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.25;
   text-transform: none;
   transition: color 0.2s var(--ease);
@@ -2761,9 +2865,9 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   flex: 0 0 auto;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid rgba(184, 56, 31, 0.35);
+  border: 1px solid rgba(var(--prysm-rgb-magenta-500), 0.35);
   border-radius: 999px;
-  color: #b8381f;
+  color: var(--prysm-magenta-500);
   background-color: rgba(255, 255, 255, 0.6);
   background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
   background-position: center;
@@ -2774,14 +2878,14 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
 
 .u-faq-item[open]:not(.is-closing) > summary::after {
   color: var(--white);
-  border-color: #b8381f;
-  background-color: #b8381f;
+  border-color: var(--prysm-magenta-500);
+  background-color: var(--prysm-magenta-500);
   background-size: 0.8rem 2px, 2px 0;
   transform: rotate(180deg);
 }
 
 .u-faq-item > summary:hover h3 {
-  color: #b8381f;
+  color: var(--prysm-magenta-500);
 }
 
 .u-faq-body {
@@ -2873,15 +2977,13 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
   background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 12px 32px rgba(44, 47, 74, 0.06);
+  box-shadow: 0 12px 32px rgba(var(--prysm-rgb-purple-900), 0.06);
 }
 
 .u-ed-label {
   margin: 0 0 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--cobalt-ink);
 }
 
@@ -2940,7 +3042,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
   font-family: var(--font-heading);
   font-size: clamp(1.15rem, 1.6vw, 1.35rem);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.25;
   text-transform: none;
 }
@@ -2959,7 +3061,7 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
 
 .u-news-feature {
   background:
-    radial-gradient(ellipse 80% 120% at 100% 0%, rgba(255, 94, 77, 0.14), transparent 65%),
+    radial-gradient(ellipse 80% 120% at 100% 0%, rgba(var(--page-hue), 0.14), transparent 65%),
     rgba(255, 255, 255, 0.78);
 }
 
@@ -3014,55 +3116,17 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
 /* Tools pages                                                                */
 /* ========================================================================== */
 
-body.page-kyr { --wash-1: 13, 110, 253; --wash-2: 30, 96, 255; --wash-3: 22, 58, 154; }
-body.page-ice { --wash-1: 30, 96, 255; --wash-2: 22, 58, 154; --wash-3: 30, 96, 255; }
-body.page-lao { --wash-1: 22, 58, 154; --wash-2: 30, 96, 255; --wash-3: 22, 58, 154; }
-body.page-pass { --wash-1: 255, 94, 77; --wash-2: 255, 122, 89; --wash-3: 255, 94, 77; }
-
-body.page-kyr,
-body.page-ice,
-body.page-lao {
-  background-image:
-    radial-gradient(ellipse 62% 76% at 16% 14%, rgba(22, 58, 154, 0.7) 0%, rgba(30, 96, 255, 0.35) 40%, transparent 72%),
-    radial-gradient(ellipse 50% 60% at 92% 24%, rgba(30, 96, 255, 0.45) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 52% 55%, rgba(245, 246, 250, 0.95) 0%, transparent 74%),
-    linear-gradient(180deg, #dbe2f4 0%, #f0f2f8 45%, #eef0f7 100%);
-}
-
-body.page-kyr::before,
-body.page-ice::before,
-body.page-lao::before {
-  background:
-    radial-gradient(closest-side at 20% 22%, rgba(30, 96, 255, 0.45), transparent 74%),
-    radial-gradient(closest-side at 54% 8%, rgba(255, 255, 255, 0.5), transparent 62%);
-}
-
-body.page-pass {
-  background-image:
-    radial-gradient(ellipse 62% 74% at 88% 16%, rgba(255, 94, 77, 0.9) 0%, rgba(255, 122, 89, 0.45) 40%, transparent 72%),
-    radial-gradient(ellipse 50% 56% at 12% 86%, rgba(255, 122, 89, 0.6) 0%, transparent 66%),
-    radial-gradient(ellipse 40% 46% at 10% 16%, rgba(30, 96, 255, 0.35) 0%, transparent 64%),
-    radial-gradient(ellipse 40% 32% at 52% 48%, rgba(245, 246, 250, 0.92) 0%, transparent 72%),
-    linear-gradient(180deg, #f6dcd4 0%, #f3eeee 46%, #f8d9c9 100%);
-}
-
-body.page-pass::before {
-  background:
-    radial-gradient(closest-side at 80% 30%, rgba(255, 94, 77, 0.65), transparent 74%),
-    radial-gradient(closest-side at 22% 78%, rgba(255, 122, 89, 0.5), transparent 76%);
-}
-
 /* KYR stillness + contrast: no lift, solid near-white surfaces with ink edges. */
 body.theme-kyr .u-card,
 body.theme-kyr .u-card:hover {
   transform: none;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(44, 47, 74, 0.18);
-  box-shadow: 0 10px 28px rgba(44, 47, 74, 0.08);
+  background: var(--prysm-surface);
+  border: 1px solid var(--prysm-border);
+  box-shadow: none;
 }
 
 body.theme-kyr .u-photo {
-  border-color: rgba(44, 47, 74, 0.18);
+  border-color: var(--prysm-border);
 }
 
 /* Card grid (numbered variant uses a CSS counter, so no text is added). */
@@ -3112,7 +3176,7 @@ body.theme-kyr .u-photo {
   font-family: var(--font-heading);
   font-size: 1.08rem;
   line-height: 1.25;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -3120,7 +3184,7 @@ body.theme-kyr .u-photo {
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   text-transform: none;
   margin-bottom: 0.45rem;
 }
@@ -3228,7 +3292,7 @@ body.theme-kyr .u-photo {
   font-family: var(--font-heading);
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -3245,5 +3309,5 @@ body.theme-kyr .u-photo {
   margin-bottom: 0.75rem;
   font-size: clamp(1.2rem, 1.7vw, 1.45rem);
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
