@@ -21,6 +21,7 @@ Static HTML, CSS and JavaScript. There is no build step and no shared templates:
 - **Theme:** base component rule → `theme-secure` or `theme-kyr` override.
 - **Header height:** `site.js` measures it → `--header-h` → hero height, anchor offsets, pinned rows.
 - **Logo:** `<picture>` in each header → three symbols below 768px, full horizontal logo above. The linked elephants (`.footer-mark`) open every footer.
+- **Share preview:** Open Graph / Twitter tags in each public page's `<head>` → `images/brand/square-logo-background.png` by absolute URL. Portal pages (`noindex`) have none.
 - **Forms:** submit → `proposal.js` → empty required fields get `aria-invalid` (red border) → status message read out by screen readers → a preview of the data.
 
 ## Key decisions
@@ -30,4 +31,5 @@ Static HTML, CSS and JavaScript. There is no build step and no shared templates:
 - The header is always light (dark on login and portal pages) so the logo stays readable.
 - Phones show the symbols alone until the client supplies a small logo.
 - The elephants sit in the footer, not the header: the guide says they need room (hero, footer or banner).
+- Share tags point at `https://prysm-rho.vercel.app` (preview) until launch; then find-and-replace it with `https://prysm.us`, since static HTML can't switch hosts.
 - Lotus art is used once (small lotus, Our Story opening card), as supplied: the guide allows one supporting motif at a time, smaller than the elephants.
