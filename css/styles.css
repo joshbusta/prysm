@@ -1586,6 +1586,19 @@ textarea {
   border-radius: 0;
 }
 
+/* The linked elephants sign off every page (brand guide: they live in a hero
+   or footer, not the header). Decorative: the header logo names PrYSM. */
+.footer-mark {
+  width: min(100% - 2 * var(--gutter), 36rem);
+  margin: 0 auto 2.5rem;
+}
+
+.footer-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .footer-grid {
   display: grid;
   gap: 1.85rem;

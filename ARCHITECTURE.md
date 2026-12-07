@@ -20,7 +20,7 @@ Static HTML, CSS and JavaScript. There is no build step and no shared templates:
 - **Color:** `--prysm-*` tokens → `--page-hue` set by the body class → mesh, washes and glows.
 - **Theme:** base component rule → `theme-secure` or `theme-kyr` override.
 - **Header height:** `site.js` measures it → `--header-h` → hero height, anchor offsets, pinned rows.
-- **Logo:** `<picture>` in each header → three symbols below 768px, full horizontal logo above.
+- **Logo:** `<picture>` in each header → three symbols below 768px, full horizontal logo above. The linked elephants (`.footer-mark`) open every footer.
 - **Forms:** submit → `proposal.js` → empty required fields get `aria-invalid` (red border) → status message read out by screen readers → a preview of the data.
 
 ## Key decisions
@@ -29,3 +29,4 @@ Static HTML, CSS and JavaScript. There is no build step and no shared templates:
 - Each page leads with one hue, because yellow over magenta blends into the retired coral.
 - The header is always light (dark on login and portal pages) so the logo stays readable.
 - Phones show the symbols alone until the client supplies a small logo.
+- The elephants sit in the footer, not the header: the guide says they need room (hero, footer or banner).
