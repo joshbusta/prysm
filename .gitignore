@@ -6,3 +6,6 @@ __pycache__/
 PrYSM_Brand_Handoff/
 prysm_brand_handoff/
 *Brand_Handoff*
+
+# Local browser-check output and Chrome profile
+.tmp-verify/

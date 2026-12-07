@@ -9,8 +9,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/DMSans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261117a">
-  <link rel="stylesheet" href="css/proposal.css?v=20261117a">
+  <link rel="stylesheet" href="css/styles.css?v=20261207b">
+  <link rel="stylesheet" href="css/proposal.css?v=20261207b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,7 +19,10 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-mark" src="images/logo-elephants.png" width="168" height="48" alt="PrYSM">
+        <picture>
+          <source media="(min-width: 48rem)" srcset="images/brand/horizontal-logo-light-background.svg" width="1870" height="352">
+          <img class="brand-mark" src="images/brand/symbols-light-background.svg" width="898" height="316" alt="PrYSM">
+        </picture>
       </a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-label">Menu</label>
@@ -134,6 +137,6 @@
   </main>
   </div>
   <script src="js/site.js?v=20261112c" defer></script>
-  <script src="js/proposal.js" defer></script>
+  <script src="js/proposal.js?v=20261207a" defer></script>
 </body>
 </html>

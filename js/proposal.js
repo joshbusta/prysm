@@ -17,10 +17,35 @@
 
   function showStatus(el, kind, text) {
     if (!el) return;
+    // Announced by screen readers: errors interrupt, other updates wait.
+    el.setAttribute("role", kind === "error" ? "alert" : "status");
     el.className = "form-status is-" + kind;
     el.textContent = text;
     el.hidden = false;
   }
+
+  // Flags empty required fields in scope (styled by [aria-invalid] in styles.css).
+  // Returns true when every required field has a value.
+  function markInvalid(scope) {
+    var ok = true;
+    $$("[required]", scope).forEach(function (field) {
+      if (!field.value.trim()) {
+        field.setAttribute("aria-invalid", "true");
+        ok = false;
+      } else {
+        field.removeAttribute("aria-invalid");
+      }
+    });
+    return ok;
+  }
+
+  // Clear a field's flag as soon as it is filled in.
+  document.addEventListener("input", function (event) {
+    var field = event.target;
+    if (field.getAttribute("aria-invalid") === "true" && field.value.trim()) {
+      field.removeAttribute("aria-invalid");
+    }
+  });
 
   function revealPayload(pre, data) {
     if (!pre) return;
@@ -98,9 +123,7 @@
       if (next) {
         event.preventDefault();
         if (step === 0) {
-          var name = $("#reg-name", form);
-          var email = $("#reg-email", form);
-          if (!name.value.trim() || !email.value.trim()) {
+          if (!markInvalid(panes[0])) {
             showStatus(status, "error", "Name and email are required.");
             return;
           }
@@ -132,6 +155,7 @@
     });
 
     if (params.get("state") === "error") {
+      markInvalid(panes[0]);
       showStatus(status, "error", "Name and email are required.");
     }
     if (params.get("state") === "success") {
@@ -165,7 +189,7 @@
       var requested = data.next || params.get("next") || "portal-events.html";
       var nextUrl = /^[a-z0-9._-]+\.html$/i.test(requested) ? requested : "portal-events.html";
       if (kind === "login-password") {
-        if (!data.email || !data.password) {
+        if (!markInvalid(form)) {
           showStatus(status, "error", "Email and password are required.");
           return;
         }
@@ -191,6 +215,7 @@
     });
 
     if (params.get("state") === "error") {
+      markInvalid(form);
       showStatus(status, "error", "Check the highlighted fields and try again.");
     }
     if (params.get("state") === "success") {

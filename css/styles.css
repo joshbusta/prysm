@@ -292,11 +292,11 @@ h2 {
 }
 
 h3 {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 
 p,
@@ -365,12 +365,12 @@ dl {
 /* Live header height (js/site.js measures it; these are fallbacks). Used for
    anchor offsets, the Our Story panels and the pinned card rails. */
 :root {
-  --header-h: 67px;
+  --header-h: 71px;
 }
 
 @media (min-width: 64rem) {
   :root {
-    --header-h: 84px;
+    --header-h: 93px;
   }
 }
 
@@ -395,30 +395,22 @@ html {
   }
 }
 
-/* Pinned on every page: transparent at the top, light frosted glass once
-   content scrolls beneath it (.is-scrolled, toggled by js/site.js). */
+/* Pinned on every page as frosted cream, so the logo and nav always sit on a
+   light surface. Gains a shadow once content scrolls beneath it
+   (.is-scrolled, toggled by js/site.js). */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 60;
-  background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  background-color: var(--glass-strong);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  transition: box-shadow 0.3s var(--ease);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(var(--prysm-rgb-cream), 0.7);
-  border-bottom-color: rgba(255, 255, 255, 0.45);
   box-shadow: 0 8px 24px rgba(var(--prysm-rgb-purple-900), 0.06);
-  backdrop-filter: blur(20px) saturate(1.3);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
-}
-
-/* Open mobile menu: solid enough glass that the menu reads over any photo. */
-.site-header:has(.nav-toggle:checked) {
-  background-color: var(--glass-strong);
-  backdrop-filter: blur(24px) saturate(1.3);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
 }
 
 .site-header .nav-sublist {
@@ -437,7 +429,6 @@ html {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  max-width: min(11.75rem, 48vw);
   color: var(--ink);
   text-decoration: none;
   order: 1;
@@ -449,11 +440,19 @@ html {
   opacity: 0.82;
 }
 
+/* Phones: the three symbols. From 768px: the full horizontal logo at the brand's
+   360px starting width (the <picture> in each page's header swaps the file). */
 .brand-mark {
   display: block;
-  height: 2.5rem;
   width: auto;
-  max-width: 100%;
+  height: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .brand-mark {
+    width: 22.5rem;
+    height: auto;
+  }
 }
 
 .header-tools {
@@ -480,43 +479,68 @@ html {
 /* Buttons                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/* Brand buttons: purple by default, magenta for Donate, yellow on purple. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.72rem 1.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  min-height: 2.75rem;
+  padding: 0.65rem 1.2rem;
+  border: 2px solid var(--prysm-primary-bg);
   border-radius: var(--prysm-radius);
-  background: rgba(255, 255, 255, 0.58);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  background: var(--prysm-primary-bg);
+  color: var(--prysm-primary-text);
+  font: 700 1rem/1.3 var(--font-body);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(var(--prysm-rgb-purple-900), 0.08);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  min-height: 2.75rem;
-  transition: box-shadow 0.25s var(--ease-refract), background 0.25s var(--ease-refract), border-color 0.25s var(--ease-refract);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
 .btn:hover {
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
+  background: var(--prysm-primary-hover);
+  border-color: var(--prysm-primary-hover);
+  color: var(--prysm-primary-text);
   text-decoration: none;
-  box-shadow: var(--caustic);
+}
+
+.btn:active {
+  background: var(--prysm-primary-active);
+  border-color: var(--prysm-primary-active);
 }
 
 .btn-donate {
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 8px 28px rgba(var(--prysm-rgb-magenta-500), 0.22), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  background: var(--prysm-secondary-bg);
+  border-color: var(--prysm-secondary-bg);
+  color: var(--prysm-secondary-text);
 }
 
 .btn-donate:hover {
-  box-shadow: 0 12px 32px rgba(var(--prysm-rgb-magenta-500), 0.32);
+  background: var(--prysm-secondary-hover);
+  border-color: var(--prysm-secondary-hover);
+  color: var(--prysm-secondary-text);
+}
+
+.btn-donate:active {
+  background: var(--prysm-secondary-active);
+  border-color: var(--prysm-secondary-active);
+}
+
+/* Purple surfaces: every button, Donate included, is yellow. */
+:is(.home-hero, .cta-band, .theme-secure) .btn {
+  background: var(--prysm-on-dark-action);
+  border-color: var(--prysm-on-dark-action);
+  color: var(--prysm-on-dark-action-text);
+}
+
+:is(.home-hero, .cta-band, .theme-secure) .btn:hover {
+  background: var(--prysm-on-dark-action-hover);
+  border-color: var(--prysm-on-dark-action-hover);
+}
+
+:is(.home-hero, .cta-band, .theme-secure) .btn:active {
+  background: var(--prysm-on-dark-action-active);
+  border-color: var(--prysm-on-dark-action-active);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -527,6 +551,7 @@ html {
   position: absolute;
   width: 1px;
   height: 1px;
+  min-height: 0;
   padding: 0;
   margin: -1px;
   overflow: hidden;
@@ -543,10 +568,8 @@ html {
   border-radius: var(--prysm-radius);
   background: rgba(255, 255, 255, 0.55);
   color: var(--ink);
-  font-size: 0.68rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   cursor: pointer;
   transition: background 0.2s var(--ease-refract), box-shadow 0.2s var(--ease-refract);
 }
@@ -604,10 +627,8 @@ html {
   background: none;
   border: 0;
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
   text-align: left;
   transition: opacity 0.2s var(--ease), color 0.2s var(--ease);
@@ -647,10 +668,8 @@ html {
   padding: 0.32rem 0.15rem;
   color: var(--ink-soft);
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
 }
 
 .nav-sublist a:hover {
@@ -674,18 +693,22 @@ html {
     gap: 0.6rem;
   }
 
-  .brand-mark {
-    height: clamp(2.1rem, 9vw, 2.5rem);
-  }
-
   .nav-toggle ~ .header-tools .header-login {
     display: none;
   }
 
+  /* Headers without a menu (proposal.html) keep Member login beside Donate;
+     on the narrowest phones the pair wraps instead of overflowing. */
+  .header-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.25rem;
+  }
+
   .header-tools .btn,
   .nav-toggle-label {
-    min-height: 2.5rem;
-    padding: 0.45rem 1rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
   }
 
   .site-nav {
@@ -724,9 +747,6 @@ html {
     justify-content: space-between;
     padding: 1.1rem 0.15rem;
     font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
   }
 
   .nav-sub > summary::after {
@@ -746,7 +766,6 @@ html {
 
   .nav-sublist a {
     padding: 0.6rem 0;
-    font-size: 1rem;
   }
 
   .nav-sublist a[aria-current="page"],
@@ -793,21 +812,7 @@ html {
   .header-inner {
     flex-wrap: wrap;
     align-items: center;
-    padding: 0.95rem 2.1rem 0.9rem;
-  }
-
-  .brand {
-    max-width: none;
-  }
-
-  .brand-mark {
-    height: 3.1rem;
-  }
-
-  .nav-list > li > a,
-  .nav-sub > summary {
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    padding: 0.75rem 2.1rem;
   }
 
   .header-tools {
@@ -833,7 +838,7 @@ html {
     z-index: 30;
     top: calc(100% + 0.45rem);
     left: 50%;
-    min-width: 15rem;
+    min-width: 17.5rem;
     padding: 0.7rem 0.9rem;
     background: rgba(var(--prysm-rgb-cream), 0.92);
     backdrop-filter: blur(16px);
@@ -855,16 +860,6 @@ html {
   .header-inner {
     flex-wrap: nowrap;
     gap: 0.7rem 1.15rem;
-  }
-
-  .brand-mark {
-    height: 3.35rem;
-  }
-
-  .nav-list > li > a,
-  .nav-sub > summary {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
   }
 
   .nav-list {
@@ -1054,12 +1049,8 @@ main > .wrap-wide + .wrap {
   margin: 1.35rem 0 0;
 }
 
-.home-hero a {
+.home-hero a:not(.btn) {
   color: var(--white);
-}
-
-.home-hero a.btn {
-  color: var(--ink);
 }
 
 @media (min-width: 64rem) {
@@ -1068,7 +1059,7 @@ main > .wrap-wide + .wrap {
     align-items: stretch;
     gap: 0;
     padding: 0;
-    min-height: calc(100svh - 5.26rem);
+    min-height: calc(100svh - var(--header-h));
     background:
       radial-gradient(ellipse 70% 90% at 82% 44%, rgba(var(--page-hue-deep), 0.72) 0%, rgba(var(--page-hue-deep), 0.34) 40%, transparent 66%),
       radial-gradient(ellipse 42% 58% at 58% 36%, rgba(var(--page-hue), 0.38) 0%, transparent 62%);
@@ -1154,10 +1145,8 @@ main > .wrap-wide + .wrap {
 
 .chapter-kicker {
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--prysm-magenta-500);
   margin-bottom: 0.45rem;
 }
@@ -1525,36 +1514,41 @@ form {
   margin-right: auto;
 }
 
+/* Brand fields: bold sentence-case labels, white boxed inputs. Focus uses the
+   site-wide yellow/purple ring (see input:focus-visible near the top). */
+/* "(required)" sits on the label's line; the field takes the full row below. */
 label {
-  display: grid;
-  gap: 0.28rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--ink);
+}
+
+label > :is(input, textarea) {
+  flex: 1 0 100%;
 }
 
 input,
 textarea {
   width: 100%;
-  padding: 0.45rem 0 0.5rem;
-  border: 0;
-  border-bottom: 1px solid rgba(var(--prysm-rgb-purple-900), 0.45);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--prysm-border);
+  border-radius: var(--prysm-radius);
+  background: var(--prysm-surface);
+  color: var(--prysm-text);
   font: inherit;
   font-size: 1rem;
-  letter-spacing: 0;
-  text-transform: none;
   font-weight: 400;
 }
 
-input:focus,
-textarea:focus {
-  outline: none;
-  border-bottom-color: var(--cobalt-deep);
+/* Set by js/proposal.js on required fields left empty; the status message
+   above the form says what to fix. */
+[aria-invalid="true"] {
+  border-color: var(--prysm-error);
 }
 
 textarea {
@@ -1564,8 +1558,6 @@ textarea {
 
 .req {
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: none;
   color: var(--ink-faint);
 }
 
@@ -1619,8 +1611,7 @@ textarea {
   margin: 0;
 }
 
-/* Phones: two clearly separated blocks, tighter rhythm, full-width actions,
-   and "(required)" on the same line as its label. */
+/* Phones: two clearly separated blocks, tighter rhythm, full-width actions. */
 @media (max-width: 47.99rem) {
   .site-footer {
     padding: 3rem 0 2.5rem;
@@ -1656,17 +1647,6 @@ textarea {
   .site-footer form {
     gap: 1.1rem;
   }
-
-  .site-footer label {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.45rem;
-  }
-
-  .site-footer label input {
-    flex: 1 0 100%;
-  }
 }
 
 .site-footer address {
@@ -1698,6 +1678,10 @@ blockquote .meta {
 
 code {
   font-size: 0.9em;
+}
+
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2087,10 +2071,8 @@ html:has(body.page-story)::-webkit-scrollbar {
 .u-quote-band .meta {
   margin-top: 1.4rem;
   color: var(--ink);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
+  font-weight: 700;
+  font-size: 0.875rem;
 }
 
 /* Statement band ------------------------------------------------------------ */
@@ -2974,10 +2956,8 @@ body:is(.page-community, .page-campaigns, .page-rice, .page-oc) .u-after {
 
 .u-ed-label {
   margin: 0 0 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--cobalt-ink);
 }
 
