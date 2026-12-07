@@ -955,8 +955,7 @@ main > .wrap-wide + .wrap {
   filter: blur(36px);
 }
 
-.hero-image,
-.hero-fist {
+.hero-image {
   grid-area: 1 / 1;
   position: relative;
   z-index: 1;
@@ -1087,8 +1086,7 @@ main > .wrap-wide + .wrap {
     align-items: end;
   }
 
-  .hero-image,
-  .hero-fist {
+  .hero-image {
     width: 100%;
     height: auto;
     max-width: 100%;
@@ -1119,8 +1117,7 @@ main > .wrap-wide + .wrap {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-image,
-  .hero-image.is-active,
-  .hero-fist {
+  .hero-image.is-active {
     transition: none;
     opacity: 0;
   }
