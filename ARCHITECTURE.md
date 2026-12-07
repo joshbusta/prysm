@@ -30,3 +30,4 @@ Static HTML, CSS and JavaScript. There is no build step and no shared templates:
 - The header is always light (dark on login and portal pages) so the logo stays readable.
 - Phones show the symbols alone until the client supplies a small logo.
 - The elephants sit in the footer, not the header: the guide says they need room (hero, footer or banner).
+- Lotus art is used once (small lotus, Our Story opening card), as supplied: the guide allows one supporting motif at a time, smaller than the elephants.

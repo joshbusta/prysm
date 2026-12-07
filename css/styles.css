@@ -1909,6 +1909,15 @@ html:has(body.page-story)::-webkit-scrollbar {
   text-align: center;
 }
 
+/* Optional supporting art above the title (Our Story: the small lotus, as
+   supplied in purple, the text ink). Decorative; one motif per page. */
+.u-masthead-art {
+  display: block;
+  width: clamp(6.5rem, 14vw, 10rem);
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+
 .u-masthead h1 {
   max-width: 22ch;
   margin: 0 0 0.75rem;
