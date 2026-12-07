@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate PrYSM client contract PDFs (scope, invoice, brand physics)."""
+"""Generate PrYSM client contract PDFs (scope, invoice, brand physics).
+
+Run with --brand-v2 to build only the revised brand appendix (Brand Kit v3.0).
+"""
 
 from pathlib import Path
 
@@ -1144,7 +1147,181 @@ def build_brand():
     return path
 
 
+# ---------------------------------------------------------------------------
+# 3b. Brand appendix, revision 2 (PrYSM Brand Kit v3.0)
+#     Issued separately; the original appendix above stays as sent.
+# ---------------------------------------------------------------------------
+
+def build_brand_v2():
+    styles, body_font, bold_font = base_styles(serif=True)
+    path = OUT / "PrYSM-Brand-Appendix-v2.pdf"
+    title = "PrYSM Brand Appendix, Revision 2 — Visual Specification"
+    doc = SimpleDocTemplate(
+        str(path),
+        pagesize=letter,
+        leftMargin=MARGIN,
+        rightMargin=MARGIN,
+        topMargin=0.85 * inch,
+        bottomMargin=0.85 * inch,
+        title=title,
+        author="Josue Bustamante",
+    )
+    usable = PAGE_W - 2 * MARGIN
+    story = []
+
+    def p(text, style="Body"):
+        story.append(Paragraph(text, styles[style]))
+
+    def bullets(items):
+        for item in items:
+            p("• " + item, "DocBullet")
+
+    def table(rows, widths):
+        cells = [[Paragraph(c, styles["TableHead"]) for c in rows[0]]]
+        cells += [[Paragraph(c, styles["TableCell"]) for c in row] for row in rows[1:]]
+        story.append(make_table(cells, widths, (body_font, bold_font)))
+        story.append(Spacer(1, 6))
+
+    def code(text):
+        return f"<font face='Courier'>{text}</font>"
+
+    p("Brand Appendix, Revision 2", "DocTitle")
+    p("Visual specification for this engagement (appendix to the Scope of Work)", "DocSubtitle")
+    story.append(HRFlowable(width="100%", thickness=1, color=colors.black, spaceAfter=10))
+
+    p("Revision note", "H1")
+    p(
+        "Issued 7 December 2026. This revision replaces the original Brand Physics appendix "
+        "(cobalt-to-coral spectrum; Syne, Playfair Display and Inter type) now that PrYSM has "
+        "supplied Brand Kit v3.0 (2 October 2026). Where the Scope of Work describes the spectrum, "
+        "glass depths, type, or a cobalt focus ring, this appendix takes precedence. The scope of "
+        "work, schedule and fees are unchanged."
+    )
+    p(
+        "The brand kit stays with PrYSM. The site copies in only the fonts, logo files and icons it "
+        f"serves. Tokens live in {code('css/styles.css')}; {code('brand.html')} shows them in use; "
+        f"{code('shared/brand-physics.md')} is the working copy of these rules."
+    )
+
+    p("Colors", "H1")
+    table(
+        [
+            ["Token", "Value", "Use"],
+            [code("--prysm-purple-900"), code("#281247"), "Text, default buttons, dark panels"],
+            [code("--prysm-cream"), code("#FFF8E8"), "Page background, text on purple"],
+            [code("--prysm-yellow-500"), code("#FFD600"), "Buttons and links on purple, focus ring"],
+            [code("--prysm-magenta-500"), code("#C4147D"), "Links, Donate button"],
+            [code("--prysm-purple-100"), code("#DCCEF0"), "Lavender support panels, quiet text on purple"],
+            [code("--prysm-text-muted"), code("#64556F"), "Secondary text"],
+            [code("--prysm-border-strong"), code("#8C7D99"), "Form field borders"],
+        ],
+        [1.9 * inch, 1.0 * inch, usable - 2.9 * inch],
+    )
+    p(
+        "Hover and pressed shades come from the kit; no other colors are added. Avoid yellow text "
+        "on cream and magenta text on purple. Success, warning and error colors are for form "
+        "messages only, always paired with words."
+    )
+
+    p("The mesh and glass look", "H1")
+    p(
+        "The gradient mesh, frosted glass and grain from the original proposal stay, drawn only "
+        "from brand colors. This look is the proposal's own design layer on top of the brand kit."
+    )
+    bullets([
+        f"<b>One color per page,</b> set by the {code('&lt;body&gt;')} class. Purple (default): home, "
+        "Our Story, Our Campaigns, Announcements, Know Your Rights, the Lao toolkit. Magenta: Our "
+        "Community, RICE, Know Your Rights: ICE. Yellow: Our Networks, Organizing Circle, PASS.",
+        "<b>No yellow over magenta.</b> Translucent yellow over magenta blends into the retired coral.",
+        f"<b>Login and portal</b> ({code('theme-secure')}): solid dark purple, no mesh, yellow buttons.",
+        f"<b>Know Your Rights</b> ({code('theme-kyr')}): plain white cards with a visible border, no hover lift.",
+    ])
+
+    p("Type", "H1")
+    table(
+        [
+            ["Role", "Font", "Size"],
+            ["H1", "Averia Serif Libre Bold", "36–64px"],
+            ["H2", "Averia Serif Libre Bold", "30–48px"],
+            ["H3", "Averia Serif Libre Bold", "24–32px"],
+            ["Body", "DM Sans Regular", "18px, line height 1.6"],
+            ["Buttons, labels, navigation", "DM Sans Bold", "16px"],
+            ["Captions", "DM Sans Regular", "14px"],
+        ],
+        [2.0 * inch, 2.2 * inch, usable - 4.2 * inch],
+    )
+    p(
+        "Both fonts are self-hosted with their licenses. Sentence case and normal letter spacing; "
+        "no all-caps labels; reading width about 65 characters. Neither font covers Lao, Khmer or "
+        "Thai, so text in those scripts needs a companion font before it is published."
+    )
+
+    p("Logo", "H1")
+    bullets([
+        "<b>768px and wider:</b> the full horizontal logo, 360px wide. Purple and magenta on light "
+        "headers; yellow on purple ones.",
+        "<b>Phones:</b> the peace, heart and fist symbols only, cropped from the same artwork, until "
+        "PrYSM supplies an official small logo.",
+        "<b>Never set \"PrYSM\" in a font as a logo.</b> The wordmark is hand-lettered artwork.",
+        "<b>The linked elephants need room:</b> hero, footer or banner, not the header.",
+        "<b>Browser icon:</b> the yellow fist on purple.",
+    ])
+
+    p("Components", "H1")
+    bullets([
+        f"<b>Buttons:</b> solid, 4px corners, at least 44px tall. {code('.btn')} purple with cream "
+        f"text; {code('.btn-donate')} magenta with cream text; on purple surfaces every button is "
+        "yellow with purple text.",
+        "<b>Links:</b> underlined magenta, darker on hover, purple once visited. On purple: yellow, "
+        "lavender once visited.",
+        "<b>Forms:</b> bold labels above white fields with a 2px #8C7D99 border, at least 44px tall. "
+        f"Empty required fields get a red border and {code('aria-invalid')}; the message above the "
+        "form says what to fix and is announced to screen readers.",
+        "<b>Focus:</b> 3px yellow outline with a purple inner ring on every link, button and field. "
+        "This replaces the cobalt focus ring named in the Scope of Work.",
+        "<b>States:</b> never shown by fading alone. Muted channels and full shifts use a dashed "
+        "border and their own words.",
+    ])
+
+    p("Motion", "H1")
+    p(
+        "Subtle fades and gradient shifts; no bounce and no scale-up on hover. With reduced motion "
+        "turned on, the home photo cycle stops and section fades are skipped. Shift Glass and the "
+        "documentary play-reveal keep their existing behavior."
+    )
+
+    p("People in the brand", "H1")
+    p(
+        "Photographs are the focus; color and glass are the light around them. Do not place tints "
+        "or patterns over faces."
+    )
+
+    p("Waiting on PrYSM", "H1")
+    bullets([
+        "An official small logo for phone headers.",
+        "A working favicon.ico (the one in the kit is empty).",
+        "The home page headline.",
+        "Publishing languages.",
+        "Whether and where to use the lotus artwork.",
+        "Untinted hero photos.",
+    ])
+
+    def on_page(canvas, doc_):
+        header_footer(canvas, doc_, title)
+
+    doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
+    return path
+
+
 def main():
+    import sys
+
+    # --brand-v2 builds only the revised appendix, leaving the sent PDFs untouched.
+    if "--brand-v2" in sys.argv:
+        path = build_brand_v2()
+        print(f"{path.name}: {path.stat().st_size} bytes")
+        return
+
     scope = build_scope()
     invoice = build_invoice()
     brand = build_brand()
