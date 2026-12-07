@@ -266,14 +266,19 @@ select:focus-visible {
 h1,
 h2,
 h3,
-h4 {
+h4,
+.type-h1,
+.type-h2,
+.type-h3 {
   line-height: 1.15;
   margin: 0 0 0.65em;
   color: var(--ink);
   font-weight: 600;
 }
 
-h1 {
+/* .type-h*: the heading look without a heading (brand board samples). */
+h1,
+.type-h1 {
   font-family: var(--font-heading);
   font-optical-sizing: auto;
   font-style: normal;
@@ -282,7 +287,8 @@ h1 {
   letter-spacing: 0;
 }
 
-h2 {
+h2,
+.type-h2 {
   font-family: var(--font-heading);
   font-optical-sizing: auto;
   font-style: normal;
@@ -291,7 +297,8 @@ h2 {
   letter-spacing: 0;
 }
 
-h3 {
+h3,
+.type-h3 {
   font-family: var(--font-heading);
   font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
   font-weight: 700;

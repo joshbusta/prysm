@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Brand physics — PrYSM</title>
-  <meta name="description" content="Proposal token sheet: spectrum, glass depths, type, motion.">
+  <title>Brand board — PrYSM</title>
+  <meta name="description" content="PrYSM Brand Kit v3.0 on the web: colors, type, logo, buttons and forms.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/DMSans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261207b">
-  <link rel="stylesheet" href="css/proposal.css?v=20261207b">
+  <link rel="stylesheet" href="css/styles.css?v=20261207c">
+  <link rel="stylesheet" href="css/proposal.css?v=20261207c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="site-canvas">
-  <p class="proposal-banner">Proposal token board · <a href="proposal.html">Contractor hub</a> · <a href="shared/brand-physics.md">Written spec</a></p>
+  <p class="proposal-banner">Brand board · <a href="proposal.html">Contractor hub</a> · <a href="shared/brand-physics.md">Written rules</a></p>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">
@@ -80,36 +80,106 @@
   <main id="main">
     <div class="wrap">
       <section class="page-section">
-        <h1>Brand physics</h1>
-        <p class="lede">Spectrum, three glass depths, type roles, refraction motion.</p>
+        <h1>Brand board</h1>
+        <p class="lede">PrYSM Brand Kit v3.0 as this site uses it. Every sample below is drawn by the site's own stylesheet, so it shows exactly what the pages render. The written rules are in the <a href="shared/brand-physics.md">brand guide for the web</a>.</p>
       </section>
-      <section class="page-section">
-        <h2>Spectrum</h2>
-        <p>Cobalt to coral. Not gray glass.</p>
-        <div class="swatch-row">
-          <div class="swatch swatch-cobalt">cobalt #0d6efd</div>
-          <div class="swatch swatch-deep">cobalt-deep #1e60ff</div>
-          <div class="swatch swatch-ink">cobalt-ink #163a9a</div>
-          <div class="swatch swatch-coral">coral #ff5e4d</div>
-          <div class="swatch swatch-tangerine">tangerine #ff7a59</div>
+
+      <section class="page-section" aria-labelledby="colors-heading">
+        <h2 id="colors-heading">Colors</h2>
+        <p>Five core colors. Darker and lighter shades are for hover, pressed and support roles only.</p>
+        <ul class="swatch-row">
+          <li class="swatch" style="--swatch: var(--prysm-purple-900); --swatch-text: var(--prysm-cream)"><strong>Purple</strong> #281247 · text, buttons</li>
+          <li class="swatch" style="--swatch: var(--prysm-cream); --swatch-text: var(--prysm-purple-900)"><strong>Cream</strong> #FFF8E8 · page</li>
+          <li class="swatch" style="--swatch: var(--prysm-yellow-500); --swatch-text: var(--prysm-purple-900)"><strong>Yellow</strong> #FFD600 · on purple</li>
+          <li class="swatch" style="--swatch: var(--prysm-magenta-500); --swatch-text: var(--prysm-cream)"><strong>Magenta</strong> #C4147D · links, Donate</li>
+          <li class="swatch" style="--swatch: var(--prysm-purple-100); --swatch-text: var(--prysm-purple-900)"><strong>Lavender</strong> #DCCEF0 · quiet panels</li>
+        </ul>
+        <ul class="swatch-row">
+          <li class="swatch" style="--swatch: var(--prysm-text-muted); --swatch-text: var(--prysm-cream)"><strong>Muted text</strong> #64556F</li>
+          <li class="swatch" style="--swatch: var(--prysm-border-strong); --swatch-text: var(--prysm-purple-900)"><strong>Field border</strong> #8C7D99</li>
+          <li class="swatch" style="--swatch: var(--prysm-purple-500); --swatch-text: var(--prysm-cream)"><strong>Purple 500</strong> #6C489A · mesh</li>
+          <li class="swatch" style="--swatch: var(--prysm-purple-950); --swatch-text: var(--prysm-cream)"><strong>Purple 950</strong> #190B2E · login</li>
+        </ul>
+        <p class="note">Avoid yellow text on cream and magenta text on purple. Success, warning and error colors are for form messages only (see Forms).</p>
+      </section>
+
+      <section class="page-section" aria-labelledby="hues-heading">
+        <h2 id="hues-heading">Page colors</h2>
+        <p>Each page's mesh leads with one color, set by its <code>&lt;body&gt;</code> class.</p>
+        <ul class="swatch-row">
+          <li class="hue-tile" style="--page-hue: var(--prysm-rgb-purple-500); --page-hue-deep: var(--prysm-rgb-purple-700)"><strong>Purple</strong> Home, Our Story, Campaigns, Announcements, Know Your Rights</li>
+          <li class="hue-tile" style="--page-hue: var(--prysm-rgb-magenta-500); --page-hue-deep: var(--prysm-rgb-magenta-600)"><strong>Magenta</strong> Our Community, RICE, Know Your Rights: ICE</li>
+          <li class="hue-tile" style="--page-hue: var(--prysm-rgb-yellow-500); --page-hue-deep: var(--prysm-rgb-yellow-600)"><strong>Yellow</strong> Our Networks, Organizing Circle, PASS</li>
+        </ul>
+      </section>
+
+      <section class="page-section" aria-labelledby="type-heading">
+        <h2 id="type-heading">Type</h2>
+        <p class="note">H1 · Averia Serif Libre Bold · 36–64px</p>
+        <p class="type-h1">Our people belong here</p>
+        <p class="note">H2 · Averia Serif Libre Bold · 30–48px</p>
+        <p class="type-h2">Keep families together</p>
+        <p class="note">H3 · Averia Serif Libre Bold · 24–32px</p>
+        <p class="type-h3">Joy belongs here</p>
+        <p class="note">Body · DM Sans Regular · 18px</p>
+        <p>Come share food, stories and laughter. Bring your people. Reading text stays left-aligned, in sentence case, about 65 characters wide.</p>
+        <p class="note">Buttons, labels and navigation use DM Sans Bold at 16px. Neither font covers Lao, Khmer or Thai.</p>
+      </section>
+
+      <section class="page-section" aria-labelledby="logo-heading">
+        <h2 id="logo-heading">Logo</h2>
+        <p>The full logo from 768px up; the three symbols on phones until PrYSM supplies a small logo. Never type "PrYSM" in a font as a logo.</p>
+        <div class="board-panel">
+          <img class="board-logo" src="images/brand/horizontal-logo-light-background.svg" width="1870" height="352" alt="PrYSM logo, purple and magenta, for light backgrounds">
+          <img class="board-symbols" src="images/brand/symbols-light-background.svg" width="898" height="316" alt="Peace, heart and fist symbols, purple">
+        </div>
+        <div class="board-panel board-panel--dark">
+          <img class="board-logo" src="images/brand/horizontal-logo-transparent.svg" width="1870" height="352" alt="PrYSM logo, yellow and magenta, for purple backgrounds">
+          <img class="board-symbols" src="images/brand/symbols-transparent.svg" width="898" height="316" alt="Peace, heart and fist symbols, yellow">
+          <img class="board-favicon" src="favicon.svg" width="48" height="48" alt="Browser icon: yellow fist on purple">
         </div>
       </section>
-      <section class="page-section">
-        <h2>Three glass depths</h2>
-        <div class="depth-row">
-          <div class="depth-card depth-ambient">Ambient<br>page canvas</div>
-          <div class="depth-card depth-interactive">Interactive<br>caustic edge, no scale</div>
-          <div class="depth-card depth-secure">Secure<br>login + portal</div>
+
+      <section class="page-section" aria-labelledby="buttons-heading">
+        <h2 id="buttons-heading">Buttons and links</h2>
+        <p>Purple for most actions, magenta for Donate. Press Tab to see the focus ring: yellow outline, purple inner ring.</p>
+        <p class="board-row">
+          <a class="btn" href="#buttons-heading">Register</a>
+          <a class="btn btn-donate" href="#buttons-heading">Donate</a>
+          <a href="#buttons-heading">An inline link</a>
+        </p>
+        <div class="cta-band">
+          <p>On purple, every button is yellow, Donate included.</p>
+          <p class="board-row board-row--center">
+            <a class="btn" href="#buttons-heading">Register</a>
+            <a class="btn btn-donate" href="#buttons-heading">Donate</a>
+          </p>
         </div>
       </section>
-      <section class="page-section">
-        <h2>Type</h2>
-        <p class="type-sample-display">PrYSM voice</p>
-        <p class="type-sample-ui">Inter chrome · forms · portal</p>
+
+      <section class="page-section" aria-labelledby="forms-heading">
+        <h2 id="forms-heading">Forms</h2>
+        <p>White fields with a 2px border. An empty required field gets a red border, and the message above the form says what to fix.</p>
+        <div class="board-fields">
+          <p class="form-status is-error">Error · Name and email are required.</p>
+          <p class="form-status is-success">Success · You’re in. We’ll be in touch.</p>
+          <p class="form-status is-offline">Warning · You’re offline. We’ll send this when you reconnect.</p>
+          <label for="board-name">Name <span class="req">(required)</span>
+            <input id="board-name" type="text" autocomplete="off">
+          </label>
+          <label for="board-email">Email <span class="req">(required)</span>
+            <input id="board-email" type="email" autocomplete="off" aria-invalid="true">
+          </label>
+        </div>
       </section>
-      <section class="page-section">
-        <h2>Motion</h2>
-        <p>Refraction: opacity, gradient, caustic border. Hover over the interactive swatch for glow.</p>
+
+      <section class="page-section" aria-labelledby="surfaces-heading">
+        <h2 id="surfaces-heading">Surfaces</h2>
+        <p>The mesh, frosted glass and grain behind this page are the proposal's own layer, drawn only from brand colors. Cards sit on the glass; photos stay clear of tints.</p>
+        <div class="u-card">
+          <p class="type-h3">A card on glass</p>
+          <p>White, slightly translucent, 4px corners. Know Your Rights pages use solid white cards with a visible border instead.</p>
+        </div>
       </section>
     </div>
   </main>

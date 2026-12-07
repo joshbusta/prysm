@@ -695,59 +695,107 @@ body.theme-secure .glass-sheet {
 /* Brand board + proposal hub                                                 */
 /* -------------------------------------------------------------------------- */
 
-.swatch-row,
-.depth-row {
+.swatch-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-  gap: 0.7rem;
-  margin: 0 0 1.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
 }
 
-.swatch,
-.depth-card {
-  min-height: 5.5rem;
-  padding: 0.85rem;
+/* Each swatch sets --swatch and --swatch-text inline from the brand tokens. */
+.swatch {
+  display: grid;
+  align-content: end;
+  min-height: 6.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--prysm-border);
   border-radius: var(--prysm-radius);
-  border: 1px solid var(--glass-border);
-  color: var(--white);
-  font-size: 0.75rem;
-  font-weight: 600;
+  background: var(--swatch);
+  color: var(--swatch-text);
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.swatch-cobalt { background: var(--cobalt); }
-.swatch-deep { background: var(--cobalt-deep); }
-.swatch-ink { background: var(--cobalt-ink); }
-.swatch-coral { background: var(--coral); }
-.swatch-tangerine { background: var(--tangerine); }
-
-.depth-ambient {
-  background: var(--glass-ambient);
-  color: var(--ink);
-  backdrop-filter: blur(20px);
+.swatch strong,
+.hue-tile strong {
+  display: block;
+  font-size: 1rem;
 }
 
-.depth-interactive {
-  background: var(--glass-interactive);
-  color: var(--ink);
-  box-shadow: var(--caustic);
+/* A small page mesh: each tile sets --page-hue/--page-hue-deep inline. */
+.hue-tile {
+  display: grid;
+  align-content: end;
+  min-height: 9rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--prysm-radius);
+  background:
+    radial-gradient(ellipse 80% 90% at 15% 15%, rgba(var(--page-hue), 0.9), transparent 70%),
+    radial-gradient(ellipse 80% 90% at 90% 20%, rgba(var(--page-hue-deep), 0.7), transparent 72%),
+    var(--prysm-cream);
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.depth-secure {
-  background: var(--glass-secure);
-  color: var(--secure-ink);
+.hue-tile strong,
+.hue-tile {
+  color: var(--prysm-purple-900);
 }
 
-.type-sample-display {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-size: 2rem;
+.board-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  margin: 0 0 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--prysm-border);
+  border-radius: var(--prysm-radius);
+  background: var(--prysm-cream);
 }
 
-.type-sample-ui {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.board-panel--dark {
+  border-color: var(--prysm-purple-900);
+  background: var(--prysm-purple-900);
+}
+
+/* Shown at the sizes the header uses. */
+.board-logo {
+  width: 22.5rem;
+}
+
+.board-symbols {
+  width: auto;
+  height: 2.5rem;
+}
+
+.board-favicon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.board-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.board-row--center {
+  justify-content: center;
+}
+
+.board-fields {
+  display: grid;
+  gap: 0.95rem;
+  max-width: 32rem;
+}
+
+.board-fields .form-status {
+  margin: 0;
 }
 
 .hub-grid {

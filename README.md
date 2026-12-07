@@ -1,6 +1,6 @@
 # PrYSM website
 
-High-fidelity design proposal for the [Providence Youth Student Movement](https://prysm.us/) rebuild. Luminous cobalt/coral glass, mobile-first. Static HTML/CSS/JS, no bundler.
+High-fidelity design proposal for the [Providence Youth Student Movement](https://prysm.us/) rebuild. PrYSM Brand Kit v3.0 colors and type on a mesh-and-glass look, mobile-first. Static HTML/CSS/JS, no bundler.
 
 ## Open the prototype
 
@@ -17,10 +17,11 @@ Or open `proposal.html` directly. Internal links are relative.
 
 - **Must-haves:** [register.html](register.html), [login.html](login.html), [portal-events.html](portal-events.html)
 - **Funnel:** [portal-comms.html](portal-comms.html)
-- **Tokens:** [brand.html](brand.html)
+- **Brand board:** [brand.html](brand.html)
 - **Brief:** [shared/contractor-brief.md](shared/contractor-brief.md)
 - **Scope:** [shared/scope-ladder.md](shared/scope-ladder.md)
-- **Brand physics:** [shared/brand-physics.md](shared/brand-physics.md)
+- **Brand rules:** [shared/brand-physics.md](shared/brand-physics.md)
+- **Code map:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 Signature in this mock: Shift Glass on gated events (tap RSVP / Roles, centered confirm).
 
@@ -32,3 +33,4 @@ Signature in this mock: Shift Glass on gated events (tap RSVP / Roles, centered 
 - Portal pages are `noindex`. Event sites stay behind login.
 - Login is email + password only.
 - Know Your Rights / ICE pages use a high-contrast toolkit treatment.
+- The client's brand kit is never committed. Only the fonts, logos and icons the site serves are copied in.
