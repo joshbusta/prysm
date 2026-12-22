@@ -34,3 +34,4 @@ Static HTML, CSS and JavaScript. There is no build step and no shared templates:
 - Share tags point at `https://prysm-rho.vercel.app` (preview) until launch; then find-and-replace it with `https://prysm.us`, since static HTML can't switch hosts.
 - Lotus art is used once (small lotus, Our Story opening card), as supplied: the guide allows one supporting motif at a time, smaller than the elephants.
 - The home hero h1 is the organization's name in Averia, never a typed "PrYSM": the logo is artwork, and the guide forbids retyping it.
+- Home hero photos show as frosted white silhouettes (one CSS filter on `.hero-image`) until photos without the baked-in orange tint arrive: no new files, and removing the filter restores them.
