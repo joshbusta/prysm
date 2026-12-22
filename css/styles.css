@@ -1009,33 +1009,20 @@ main > .wrap-wide + .wrap {
 
 .hero-copy h1,
 .home-hero .display {
-  margin: 0 0 0.28rem;
+  margin: 0 0 1rem;
   font-family: var(--font-heading);
   font-optical-sizing: auto;
   font-style: normal;
   font-weight: 700;
-  font-size: clamp(2.8rem, 8vw, 5.1rem);
-  line-height: 0.9;
+  /* The organization's name, not the wordmark: the logo is artwork and is
+     never typed (brand guide). Stays within the brand H1 range. */
+  font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
   letter-spacing: 0;
   color: var(--white);
   text-transform: none;
   text-shadow: 0 10px 32px rgba(var(--prysm-rgb-purple-900), 0.35);
-}
-
-.hero-copy .hero-org {
-  white-space: nowrap;
-  max-width: 100%;
-  margin: 1.00rem 0 0.85rem 0;
-  font-family: var(--font-heading);
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-weight: 100;
-  font-size: clamp(1.05rem, 1.7vw, 1.45rem);
-  line-height: 1.15;
-  letter-spacing: 0;
-  color: var(--white);
-  text-transform: none;
-  text-shadow: 0 8px 24px rgba(var(--prysm-rgb-purple-900), 0.3);
 }
 
 .hero-copy .lede {
@@ -1112,6 +1099,11 @@ main > .wrap-wide + .wrap {
     max-width: 100%;
     padding: 0.4rem 10rem 0.4rem 3.25rem;
     text-align: right;
+  }
+
+  /* The copy column is narrow here; at full size the name stacked one word per line. */
+  .hero-copy h1 {
+    font-size: 2.5rem;
   }
 }
 
